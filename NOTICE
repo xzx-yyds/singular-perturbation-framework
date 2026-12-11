@@ -1,0 +1,6 @@
+Singular Perturbation Framework
+Copyright 熊祝萱 (Zhuxuan Xiong).
+
+This distribution is licensed under the Apache License, Version 2.0.
+Lean and Mathlib are external dependencies under their own licenses. Their
+sources and build artifacts are not included in this distribution.

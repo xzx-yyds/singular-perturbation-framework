@@ -1,0 +1,66 @@
+# 方程如何进入框架 / Routing a problem
+
+## 三步上手 / Three steps
+
+1. **写清数据 / Specify the data.** 固定区域、时间模式、边界算子、方程系数及目标。比较或存在请求还可能需要导数数据、反应扇形界、屏障或迭代契约。Use the exact hypotheses of the requested theorem; the router does not infer them from informal equation syntax.
+2. **选分支 / Choose a branch.** `M7Full.routeFramework` 组织一维与二维路由；`M8aRobinQL.routeM8a` 新增正定 Robin、拟线性和移动界面；`M8bCoupledRoots.routeM8b` 新增耦合、重根和相交根。Use `M8bRequest.ofM7Full` or `.ofM8a` to forward existing requests; both preserve the entire certificate, not just its status.
+3. **解包证书 / Consume the certificate.** 用 `c.certified_proof` 将已证分支的状态转换为目标证明；用 `c.noSolution_disproof` 解包否证。See the concrete calls in [FrameworkRouting.lean](../examples/FrameworkRouting.lean) and inspect the target type in Lean before replacing the example data.
+
+## 四态证书 / The four outcomes
+
+| 结果 | 含义 | Meaning |
+|---|---|---|
+| `.certified` | 带有所请求命题的证明，前提须由输入满足。 | Carries a proof of the requested proposition under the supplied hypotheses. |
+| `.missing` | 对该分支未构造所需结果或求解环节。 | The requested construction is unavailable; this says nothing about whether a solution exists. |
+| `.inapplicable` | 输入不符合所选分支的适用条件。 | The chosen route does not apply; other routes may. |
+| `.noSolution` | 带有对目标命题的严格否证。 | Carries a disproof of the exact target proposition. |
+
+## 模块对照 / Module map
+
+| 模块（前缀 `SingularPerturbation.Framework.`） | 内容 / Scope | 索引条目 |
+|---|---|---:|
+| [`OneDim.Core`](../SingularPerturbation/Framework/OneDim/Core.lean) | 区域、边界算子与导数数据 / Domains, boundary operators and derivative data | 385 |
+| [`OneDim.ParabolicEngine`](../SingularPerturbation/Framework/OneDim/ParabolicEngine.lean) | 周期与有限时间窗的比较、夹逼和收缩 / Comparison, enclosure and contraction for periodic and finite-time problems | 84 |
+| [`OneDim.ParabolicExistence`](../SingularPerturbation/Framework/OneDim/ParabolicExistence.lean) | 周期 Dirichlet 解与指数屏障 / Periodic Dirichlet solutions and exponential barriers | 108 |
+| [`OneDim.CriticalNeumannEngine`](../SingularPerturbation/Framework/OneDim/CriticalNeumannEngine.lean) | 临界 Neumann 的均值障碍、有限模态与同均值衰减 / Mean obstruction, finite modes and equal-mean decay for critical Neumann problems | 28 |
+| [`TwoDim.Core`](../SingularPerturbation/Framework/TwoDim/Core.lean) | 条带、圆环、闭曲线及二维边界数据 / Strips, annuli, closed curves and 2D boundary data | 411 |
+| [`TwoDim.Comparison`](../SingularPerturbation/Framework/TwoDim/Comparison.lean) | 椭圆和抛物比较、传输比较及指数收缩 / Elliptic and parabolic comparison, transmission comparison and exponential contraction | 93 |
+| [`TwoDim.Coordinates`](../SingularPerturbation/Framework/TwoDim/Coordinates.lean) | 极坐标与管状坐标的拉回和几何系数 / Polar and tubular pullbacks and geometric coefficients | 58 |
+| [`TwoDim.ExistenceContract`](../SingularPerturbation/Framework/TwoDim/ExistenceContract.lean) | 条带分离模态、非零非齐次构造及条件存在 / Separable strip modes, nonzero inhomogeneous constructions and conditional existence | 220 |
+| [`SpectralControl.Core`](../SingularPerturbation/Framework/SpectralControl/Core.lean) | 固定参数和一致衰减的定义、边界控制角色 / Definitions of fixed-parameter and uniform decay and boundary-control roles | 133 |
+| [`SpectralControl.SpectralStability`](../SingularPerturbation/Framework/SpectralControl/SpectralStability.lean) | 负特征模谱逃逸、障碍衰减与抽象谱条件 / Negative-eigenmode escape, barrier decay and abstract spectral conditions | 182 |
+| [`SpectralControl.BoundaryControl`](../SingularPerturbation/Framework/SpectralControl/BoundaryControl.lean) | 给定界面值反演、扰动误差与条件跟踪 / Inverse control for a prescribed interface value, error bounds and conditional tracking | 7 |
+| [`SpectralControl.GradientEnergyL1`](../SingularPerturbation/Framework/SpectralControl/GradientEnergyL1.lean) | 层剖面梯度能量、通量下的 L¹ 收缩与 L² 衰减 / Layer gradient energy, flux-based L¹ contraction and L² decay | 35 |
+| [`Router.Catalog`](../SingularPerturbation/Framework/Router/Catalog.lean) | 请求目标、证书、缺口分类及适用性 / Request goals, certificates, missing constructions and applicability | 224 |
+| [`Router.Router1D`](../SingularPerturbation/Framework/Router/Router1D.lean) | 一维比较、存在、谱稳定和边界控制路由 / Routes for 1D comparison, existence, stability and boundary control | 215 |
+| [`Router.Router2D`](../SingularPerturbation/Framework/Router/Router2D.lean) | 二维分支、存在层级及统一入口 / 2D branches, existence levels and unified entry point | 165 |
+| [`Quasilinear.Core`](../SingularPerturbation/Framework/Quasilinear/Core.lean) | 拟线性算子、分区导数数据与移动界面坐标 / Quasilinear operators, piecewise derivative data and moving-interface coordinates | 226 |
+| [`Quasilinear.Interface`](../SingularPerturbation/Framework/Quasilinear/Interface.lean) | 拟线性比较及移动界面上的传输与收缩 / Quasilinear comparison, moving-interface transmission and contraction | 65 |
+| [`Quasilinear.RobinPeriodicExistence`](../SingularPerturbation/Framework/Quasilinear/RobinPeriodicExistence.lean) | 正定 Robin 的周期存在、区间拉回及拟线性小扰动 / Positive Robin periodic existence, interval transport and small quasilinear perturbations | 232 |
+| [`Router.M8aExtension`](../SingularPerturbation/Framework/Router/M8aExtension.lean) | 正定 Robin、拟线性与移动界面的证书路由 / Certificate routing for positive Robin, quasilinear and moving-interface problems | 141 |
+| [`CoupledRoots.Core`](../SingularPerturbation/Framework/CoupledRoots/Core.lean) | 耦合问题语义、交叉符号及乘积序 / Coupled problem semantics, cross-signs and product orders | 291 |
+| [`CoupledRoots.CoupledSystems`](../SingularPerturbation/Framework/CoupledRoots/CoupledSystems.lean) | 耦合椭圆比较、存在与重合；耦合抛物收缩 / Coupled elliptic comparison, existence and coincidence; parabolic contraction | 135 |
+| [`CoupledRoots.MultipleRootsExchange`](../SingularPerturbation/Framework/CoupledRoots/MultipleRootsExchange.lean) | 重根幂律层、相交根正则化及 Cauchy 选枝 / Multiple-root power layers, crossing regularization and Cauchy branch selection | 89 |
+| [`Router.M8bExtension`](../SingularPerturbation/Framework/Router/M8bExtension.lean) | 耦合系统、重根和相交根的证书路由与兼容入口 / Certificate routing for coupled systems and root problems with compatible entry points | 312 |
+
+入口文件 [`SingularPerturbation.Framework`](../SingularPerturbation/Framework.lean) 仅聚合上述 23 个模块，不定义任何常量。The listed counts are the number of unique public qualified names owned by each module; generated public declarations are included.
+
+## 示例能确认什么 / What the examples establish
+
+- **一维：** 比较请求从给定导数数据和严格跨越条件推出顺序。临界 Neumann 常数正源有非零周期均值，返回带反证的 `.noSolution`。无正定性的 Robin 请求返回 `.missing`，两者不能混同。
+- **二维：** 逐点核对极坐标 Laplacian 拉回。存在路由区分四个层级：分离显式解、非零非齐次构造、给定线性求解与迭代契约、一般闭曲线求解尚未构造。几何变换和比较原理本身不蕴含一般曲线界面的 PDE 存在性。
+- **谱与控制：** 正弦模态达到逃逸阈值；在给定界面和界面值下反解标量匹配条件。范例也计算指数边界层的梯度能量，并使用零通量模型验证 L¹ 收缩。一般非线性逆问题、自由前沿自动定位不在此范围。
+- **Robin 与拟线性：** `[1,3]` 两端严格正 Robin 的周期请求从基础路由的 `.missing` 转为扩展路由的 `.certified`。拟线性比较依赖有效反应差符号；移动界面触壁不满足内部净距条件。已给定位移与所需正则性不等同于由原方程求出界面。
+- **耦合与根：** `NN` 与 `NP` 指交叉反应符号；示例解包非零 Dirichlet 迹的 `NN`、`NP` 椭圆结论，并核对耦合抛物指数收缩。耦合抛物比较限 Dirichlet 或严格正 Robin；衰减还要求相应行间隔条件。`m = 2` 的边值问题和幂律层不同于 `A1` 横截相交根的正则化及屏障内 Cauchy 选枝；选枝不覆盖任意初值或任意解。
+
+The examples check specific requests and their returned proofs. They are neither a numerical solver nor evidence for general curved-interface PDE existence, automatic free-front location, or a general nonlinear inverse problem.
+
+## 检索与复核 / Search and verification
+
+```sh
+python3 -B tools/find.py --exact M7Full.routeFramework
+python3 -B tools/find.py --module CoupledRoots.CoupledSystems
+python3 -B tools/find.py '拟线性' 'Robin'
+lake --offline env lean -DwarningAsError=true examples/FrameworkRouting.lean
+lake --offline env lean -DwarningAsError=true checks/FrameworkAxioms.lean
+```

@@ -1,0 +1,29 @@
+/-
+Copyright 熊祝萱 (Zhuxuan Xiong). All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: 熊祝萱 (Zhuxuan Xiong)
+-/
+
+import SingularPerturbation.Framework.OneDim.Core
+import SingularPerturbation.Framework.OneDim.ParabolicEngine
+import SingularPerturbation.Framework.OneDim.ParabolicExistence
+import SingularPerturbation.Framework.OneDim.CriticalNeumannEngine
+import SingularPerturbation.Framework.TwoDim.Core
+import SingularPerturbation.Framework.TwoDim.Comparison
+import SingularPerturbation.Framework.TwoDim.Coordinates
+import SingularPerturbation.Framework.TwoDim.ExistenceContract
+import SingularPerturbation.Framework.SpectralControl.Core
+import SingularPerturbation.Framework.SpectralControl.SpectralStability
+import SingularPerturbation.Framework.SpectralControl.BoundaryControl
+import SingularPerturbation.Framework.SpectralControl.GradientEnergyL1
+import SingularPerturbation.Framework.Router.Catalog
+import SingularPerturbation.Framework.Router.Router1D
+import SingularPerturbation.Framework.Router.Router2D
+import SingularPerturbation.Framework.Quasilinear.Core
+import SingularPerturbation.Framework.Quasilinear.Interface
+import SingularPerturbation.Framework.Quasilinear.RobinPeriodicExistence
+import SingularPerturbation.Framework.Router.M8aExtension
+import SingularPerturbation.Framework.CoupledRoots.Core
+import SingularPerturbation.Framework.CoupledRoots.CoupledSystems
+import SingularPerturbation.Framework.CoupledRoots.MultipleRootsExchange
+import SingularPerturbation.Framework.Router.M8bExtension

@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: "If you use this framework, please cite this software and the version or revision you used."
+title: "Singular Perturbation Framework"
+type: software
+version: "0.1.0"
+authors:
+  - given-names: Zhuxuan
+    family-names: Xiong
+    alias: 熊祝萱
+license: Apache-2.0
+repository-code: "https://github.com/xzx-yyds/singular-perturbation-framework"
+url: "https://github.com/xzx-yyds/singular-perturbation-framework"
