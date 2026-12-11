@@ -19,6 +19,12 @@
 
 `M8bRequest.scalarCornerBarrierExists` accepts separate interior split points for the lower and upper barriers. Provide continuous barriers, open-side derivatives and one-sided slopes, endpoint brackets, joint continuity on the closed band, and monotonicity of `s ↦ c * s - F x s` on each fiber. The certificate supplies a classical solution between the barriers.
 
+[`M7a1D.elliptic_1d_drift_single_corner_barrier_exists`](../SingularPerturbation/Framework/OneDim/DriftCornerDirichlet.lean#L97) handles the drift case. It takes the one-sided upper slope bound for `F` on the band, and constructs the positive Liouville weight and screening constant internally.
+
+## 固定界面内层 / Fixed-interface interior layers
+
+[`M7a1D.Asymptotics.two_region_interior_layer_asymptotic_error`](../SingularPerturbation/Framework/OneDim/BoundaryLayerTools.lean#L410) assumes strictly inward drifts, nonnegative reactions and `C¹` coefficient and source data on each closed side. Both bulk diffusion coefficients are `ε > 0`, and `κL, κR > 0` are independent interface flux weights. The two leading layers cancel the `1/ε` contribution to the weighted slope jump. One constant `C ≥ 0` bounds the error by `C ε` on both closed sides for every `ε > 0` and every solution with the prescribed fixed jump; no corresponding derivative estimate is asserted. [`two_region_interior_layer_asymptotic_error_on_Ioc`](../SingularPerturbation/Framework/OneDim/BoundaryLayerTools.lean#L741) restricts the bound to `ε ∈ (0, ε₀]` without assuming `0 < ε₀`.
+
 ## 模块对照 / Module map
 
 | 模块（前缀 `SingularPerturbation.Framework.`） | 内容 / Scope | 索引条目 |
@@ -30,6 +36,8 @@
 | [`OneDim.DriftDirichlet`](../SingularPerturbation/Framework/OneDim/DriftDirichlet.lean) | 有漂移半线性存在、线性存在唯一及弱比较 / Semilinear drift existence, linear well-posedness and weak comparison | 7 |
 | [`OneDim.DriftTransmission`](../SingularPerturbation/Framework/OneDim/DriftTransmission.lean) | 固定界面线性存在唯一 / Linear fixed-interface well-posedness | 25 |
 | [`OneDim.TransmissionWeakComparison`](../SingularPerturbation/Framework/OneDim/TransmissionWeakComparison.lean) | 双区域线性弱通量比较与上下夹逼 / Two-region linear weak flux comparison and enclosure | 70 |
+| [`OneDim.DriftCornerDirichlet`](../SingularPerturbation/Framework/OneDim/DriftCornerDirichlet.lean) | 有漂移的单折点 Dirichlet 障碍 / Drift Dirichlet existence with single-corner barriers | 3 |
+| [`OneDim.BoundaryLayerTools`](../SingularPerturbation/Framework/OneDim/BoundaryLayerTools.lean) | 双区域固定界面内层与一致 O(ε) 误差 / Fixed-interface interior layers and uniform O(ε) error | 43 |
 | [`TwoDim.Core`](../SingularPerturbation/Framework/TwoDim/Core.lean) | 条带、圆环、闭曲线及二维边界数据 / Strips, annuli, closed curves and 2D boundary data | 411 |
 | [`TwoDim.Comparison`](../SingularPerturbation/Framework/TwoDim/Comparison.lean) | 椭圆和抛物比较、传输比较及指数收缩 / Elliptic and parabolic comparison, transmission comparison and exponential contraction | 93 |
 | [`TwoDim.Coordinates`](../SingularPerturbation/Framework/TwoDim/Coordinates.lean) | 极坐标与管状坐标的拉回和几何系数 / Polar and tubular pullbacks and geometric coefficients | 58 |
@@ -51,13 +59,15 @@
 | [`CoupledRoots.MultipleRootsExchange`](../SingularPerturbation/Framework/CoupledRoots/MultipleRootsExchange.lean) | 重根幂律层、相交根正则化及 Cauchy 选枝 / Multiple-root power layers, crossing regularization and Cauchy branch selection | 89 |
 | [`Router.M8bExtension`](../SingularPerturbation/Framework/Router/M8bExtension.lean) | 耦合系统、重根和相交根的证书路由与兼容入口 / Certificate routing for coupled systems and root problems with compatible entry points | 318 |
 
-入口文件 [`SingularPerturbation.Framework`](../SingularPerturbation/Framework.lean) 仅聚合上述 27 个模块，不定义任何常量。The listed counts are the number of unique public qualified names owned by each module; generated public declarations are included.
+入口文件 [`SingularPerturbation.Framework`](../SingularPerturbation/Framework.lean) 仅聚合上述 29 个模块，不定义任何常量。The listed counts are the number of unique public qualified names owned by each module; generated public declarations are included.
 
 ## 示例能确认什么 / What the examples establish
 
 - **单折点障碍：** [路由示例](../examples/FrameworkRouting.lean)构造 `M8bRequest.scalarCornerBarrierExists` 请求并核对经典解存在证书。
 
 - **固定界面：** [跳跃回归](../examples/DriftTransmission.lean)调用双区间存在唯一性，在单位区间中点、单位跳跃及零外端值下，由闭侧唯一性得到两侧界面值均为 `−1/4`。
+
+- **折角乘权和内层：** [渐近回归](../examples/DriftCornerAsymptotics.lean)核对折点弱斜率不等式乘正权后保持；在通量权重不同、固定跳跃和外解迹差均非零的情形下，分别核对全正 `ε` 主入口与任意 `ε₀` 的区间特化。
 
 - **一维：** 比较请求从给定导数数据和严格跨越条件推出顺序。临界 Neumann 常数正源有非零周期均值，返回带反证的 `.noSolution`。无正定性的 Robin 请求返回 `.missing`，两者不能混同。
 - **二维：** 逐点核对极坐标 Laplacian 拉回。存在路由区分四个层级：分离显式解、非零非齐次构造、给定线性求解与迭代契约、一般闭曲线求解尚未构造。几何变换和比较原理本身不蕴含一般曲线界面的 PDE 存在性。

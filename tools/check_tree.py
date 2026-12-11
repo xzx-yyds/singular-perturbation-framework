@@ -13,7 +13,7 @@ import sys
 ROOT = Path(__file__).resolve().parents[1]
 PREFIX = "SingularPerturbation.Framework"
 GROUPS = {
-    "OneDim": "Core ParabolicEngine ParabolicExistence CriticalNeumannEngine DriftDirichlet DriftTransmission TransmissionWeakComparison",
+    "OneDim": "Core ParabolicEngine ParabolicExistence CriticalNeumannEngine DriftDirichlet DriftTransmission TransmissionWeakComparison DriftCornerDirichlet BoundaryLayerTools",
     "TwoDim": "Core Comparison Coordinates ExistenceContract",
     "SpectralControl": "Core SpectralStability BoundaryControl GradientEnergyL1",
     "Router": "Catalog Router1D Router2D M8aExtension M8bExtension",
@@ -25,9 +25,12 @@ LIBRARY = PRODUCTION | {PREFIX}
 LIBRARY_FILES = {m.replace(".", "/") + ".lean": m for m in LIBRARY}
 EXAMPLE = "examples/FrameworkRouting.lean"
 CHECK = "checks/FrameworkAxioms.lean"
-REGRESSION = "examples/DriftTransmission.lean"
+REGRESSIONS = {"examples/DriftTransmission.lean", "examples/DriftCornerAsymptotics.lean"}
 TOPICS = {"one-dimensional", "two-dimensional", "spectral-control", "routing", "quasilinear", "coupled-roots"}
 AXIOMS = {"propext", "Classical.choice", "Quot.sound"}
+LAYER_MODULE = f"{PREFIX}.OneDim.BoundaryLayerTools"
+LAYER_ENTRIES = {f"M7a1D.Asymptotics.two_region_interior_layer_asymptotic_error{suffix}"
+                 for suffix in ("", "_on_Ioc")}
 
 
 def need(condition, message):
@@ -95,8 +98,8 @@ def check(checkout):
         need(sha(ROOT / rel) == digest, f"checksum mismatch: {rel}")
         listed.add(rel)
     need(listed == files - {"SHA256SUMS"}, f"unregistered files: {sorted(files - listed - {'SHA256SUMS'})}")
-    need({p for p in files if p.endswith(".lean")} == LIBRARY_FILES.keys() | {EXAMPLE, REGRESSION, CHECK},
-         f"expected {len(PRODUCTION)} production modules, the aggregate, both examples and the audit")
+    need({p for p in files if p.endswith(".lean")} == LIBRARY_FILES.keys() | REGRESSIONS | {EXAMPLE, CHECK},
+         f"expected {len(PRODUCTION)} production modules, the aggregate, all examples and the audit")
     for file, module in LIBRARY_FILES.items():
         library_imports(module, file)
     seen_sources = set()
@@ -107,6 +110,7 @@ def check(checkout):
     need(seen_sources == LIBRARY, "incomplete source table")
     counts = dict.fromkeys(PRODUCTION, 0)
     names = set()
+    layer_lines = (ROOT / (LAYER_MODULE.replace(".", "/") + ".lean")).read_text(encoding="utf-8").splitlines()
     line_caps = {m: len((ROOT / p).read_text(encoding="utf-8").splitlines()) for p, m in LIBRARY_FILES.items()}
     for module, name, kind, line, axioms in table("DECLARATIONS.tsv", "module declaration kind line transitive_axioms"):
         need(module in counts and "." in name and name not in names, f"invalid declaration row: {name}")
@@ -114,8 +118,14 @@ def check(checkout):
              f"unknown declaration kind: {name}: {kind}")
         need(line.isdecimal() and 0 <= int(line) <= line_caps[module], f"invalid source line: {name}")
         need(not axioms or set(axioms.split(",")) <= AXIOMS, f"invalid axiom field: {name}")
+        if name in LAYER_ENTRIES:
+            short_name = name.rsplit(".", 1)[1]
+            need(module == LAYER_MODULE and kind == "theorem" and int(line) > 0
+                 and layer_lines[int(line) - 1].startswith(f"theorem {short_name} "),
+                 f"invalid interior-layer theorem source location: {name}")
         names.add(name)
         counts[module] += 1
+    need(LAYER_ENTRIES <= names, "missing interior-layer theorem entries")
     seen = set()
     topics = set()
     for topic, module, path, count, example, summary, keys in table(
@@ -124,7 +134,7 @@ def check(checkout):
         need(module not in seen and module in PRODUCTION and LIBRARY_FILES.get(path) == module,
              f"invalid module row: {module}")
         need(count.isdecimal() and int(count) == counts[module] > 0, f"incorrect index count: {module}")
-        need(topic in TOPICS and example in {EXAMPLE, REGRESSION} and summary.strip() and keys.strip(),
+        need(topic in TOPICS and example in REGRESSIONS | {EXAMPLE} and summary.strip() and keys.strip(),
              f"incomplete module metadata: {module}")
         seen.add(module)
         topics.add(topic)

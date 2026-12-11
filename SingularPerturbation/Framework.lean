@@ -31,3 +31,5 @@ import SingularPerturbation.Framework.Router.M8bExtension
 import SingularPerturbation.Framework.OneDim.DriftDirichlet
 import SingularPerturbation.Framework.OneDim.DriftTransmission
 import SingularPerturbation.Framework.OneDim.TransmissionWeakComparison
+import SingularPerturbation.Framework.OneDim.DriftCornerDirichlet
+import SingularPerturbation.Framework.OneDim.BoundaryLayerTools

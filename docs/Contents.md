@@ -8,6 +8,8 @@
 - 单折点障碍 / Барьеры с одним изломом / Single-corner barriers. [`M8bRequest.scalarCornerBarrierExists`](../SingularPerturbation/Framework/Router/M8bExtension.lean#L533) · [Lean example](../examples/FrameworkRouting.lean).
 - 有漂移 / Со сносом / With drift. [`M7a1D.elliptic_1d_drift_semilinear_exists`](../SingularPerturbation/Framework/OneDim/DriftDirichlet.lean#L54), [`M7a1D.elliptic_1d_drift_linear_exists_unique`](../SingularPerturbation/Framework/OneDim/DriftDirichlet.lean#L320).
 - 固定界面 / Фиксированный интерфейс / Fixed interface. [`M7a1D.elliptic_1d_drift_transmission_exists_unique`](../SingularPerturbation/Framework/OneDim/DriftTransmission.lean#L79).
+- 有漂移的折角障碍 / Барьеры с изломами при наличии сноса / Corner barriers with drift. [`M7a1D.elliptic_1d_drift_single_corner_barrier_exists`](../SingularPerturbation/Framework/OneDim/DriftCornerDirichlet.lean#L97).
+- 一致内层误差 / Равномерная погрешность внутреннего слоя / Uniform interior-layer error. [`two_region_interior_layer_asymptotic_error`](../SingularPerturbation/Framework/OneDim/BoundaryLayerTools.lean#L410) (`ε > 0`); [`two_region_interior_layer_asymptotic_error_on_Ioc`](../SingularPerturbation/Framework/OneDim/BoundaryLayerTools.lean#L741) (`ε ∈ (0, ε₀]`). Both sides share the bulk diffusion `ε`, with independent positive interface flux weights `κL, κR`; one `C ≥ 0` works for all positive `ε`.
 
 ## 一维框架 / Одномерные задачи / One-dimensional problems
 
@@ -20,6 +22,8 @@
 | [`OneDim.DriftDirichlet`](../SingularPerturbation/Framework/OneDim/DriftDirichlet.lean) | 有漂移半线性存在、线性存在唯一及弱比较 | Существование для полулинейной задачи со сносом, линейная разрешимость и слабое сравнение | Semilinear drift existence, linear well-posedness and weak comparison |
 | [`OneDim.DriftTransmission`](../SingularPerturbation/Framework/OneDim/DriftTransmission.lean) | 给定通量跳跃的固定界面线性存在唯一 | Линейная задача с фиксированным интерфейсом и заданным скачком потока | Linear fixed-interface well-posedness with a prescribed flux jump |
 | [`OneDim.TransmissionWeakComparison`](../SingularPerturbation/Framework/OneDim/TransmissionWeakComparison.lean) | 双区域线性弱通量比较与上下夹逼 | Слабое сравнение и двусторонние оценки для двух областей | Two-region linear weak flux comparison and enclosure |
+| [`OneDim.DriftCornerDirichlet`](../SingularPerturbation/Framework/OneDim/DriftCornerDirichlet.lean) | 有漂移的单折点 Dirichlet 障碍 | Барьеры с изломами для задачи Дирихле со сносом | Drift Dirichlet existence with single-corner barriers |
+| [`OneDim.BoundaryLayerTools`](../SingularPerturbation/Framework/OneDim/BoundaryLayerTools.lean) | 双区域固定界面内层与一致 O(ε) 误差 | Внутренний слой на фиксированном интерфейсе и равномерная оценка O(ε) | Fixed-interface interior layers and uniform O(ε) error |
 
 ## 二维几何与存在 / Двумерная геометрия и существование / Two-dimensional geometry and existence
 

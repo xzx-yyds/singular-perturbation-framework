@@ -42,11 +42,24 @@ class SearchTests(unittest.TestCase):
             ("M7a1D.elliptic_1d_drift_linear_exists_unique", "OneDim.DriftDirichlet"),
             ("M7a1D.elliptic_1d_drift_transmission_exists_unique", "OneDim.DriftTransmission"),
             ("M7a1D.Transmission.comparison", "OneDim.TransmissionWeakComparison"),
+            ("M7a1D.elliptic_1d_drift_single_corner_barrier_exists", "OneDim.DriftCornerDirichlet"),
         ):
             with self.subTest(name=name):
                 row, = self.run_query("--exact", name)
                 self.assertEqual(row[0], name)
                 self.assertTrue(row[1].endswith("." + module), row)
+
+    def test_interior_layer_entry_points(self):
+        module = "SingularPerturbation.Framework.OneDim.BoundaryLayerTools"
+        path = module.replace(".", "/") + ".lean"
+        lines = (FIND.parents[1] / path).read_text(encoding="utf-8").splitlines()
+        for suffix in ("", "_on_Ioc"):
+            short_name = "two_region_interior_layer_asymptotic_error" + suffix
+            name = "M7a1D.Asymptotics." + short_name
+            with self.subTest(name=name):
+                row, = self.run_query("--exact", name)
+                line, = (i for i, line in enumerate(lines, 1) if line.startswith(f"theorem {short_name} "))
+                self.assertEqual(row, [name, module, "theorem", f"{path}:{line}"])
 
     def test_module_filter_alone(self):
         rows = self.run_query("--module", "tWoDiM.cOoRdInAtEs")
@@ -61,6 +74,7 @@ class SearchTests(unittest.TestCase):
             ("极坐标", "TwoDim.Coordinates"), ("管状坐标", "TwoDim.Coordinates"),
             ("梯度能量", "SpectralControl.GradientEnergyL1"), ("边界控制", "SpectralControl.BoundaryControl"),
             ("通用路由", "Router.Router2D"),
+            ("折角", "OneDim.DriftCornerDirichlet"), ("渐近", "OneDim.BoundaryLayerTools"),
         ):
             with self.subTest(word=word):
                 self.assertTrue(any(r[1].endswith("." + module) for r in self.run_query(word)))

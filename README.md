@@ -20,6 +20,8 @@
 | 有漂移线性 `−νu″ − a(x)u′ + b(x)u = g(x)`，给定任意端值且 `b ≥ 0` | [`M7a1D.elliptic_1d_drift_linear_exists_unique`](SingularPerturbation/Framework/OneDim/DriftDirichlet.lean#L320) |
 | 双区间线性，给定外端值、连续界面迹及 `κR uR′ − κL uL′ = J` | [`M7a1D.elliptic_1d_drift_transmission_exists_unique`](SingularPerturbation/Framework/OneDim/DriftTransmission.lean#L79) · [非零跳跃示例 / Nonzero jump regression](examples/DriftTransmission.lean) |
 | 双区间线性弱比较和上下夹逼，通量顺序 `J(v) ≤ J(u)` 推出 `u ≤ v` | [`M7a1D.Transmission.comparison`](SingularPerturbation/Framework/OneDim/TransmissionWeakComparison.lean#L246) · [`M7a1D.Transmission.squeeze`](SingularPerturbation/Framework/OneDim/TransmissionWeakComparison.lean#L300) |
+| 有漂移半线性，连续上下解各容许一个内点折角，折点可不同 | [`M7a1D.elliptic_1d_drift_single_corner_barrier_exists`](SingularPerturbation/Framework/OneDim/DriftCornerDirichlet.lean#L97) |
+| 对流主导固定界面，两侧体扩散系数同为 `ε > 0`，`κL, κR > 0` 为独立界面通量权重；两闭侧复合内层误差由同一个 `C ε` 对全体 `ε > 0` 控制 | [`M7a1D.Asymptotics.two_region_interior_layer_asymptotic_error`](SingularPerturbation/Framework/OneDim/BoundaryLayerTools.lean#L410) · [`Ioc 0 ε₀` 区间特化](SingularPerturbation/Framework/OneDim/BoundaryLayerTools.lean#L741) · [折角与内层回归 / Corner and layer checks](examples/DriftCornerAsymptotics.lean) |
 
 ## 六大分组 / Module families
 
@@ -27,7 +29,7 @@
 
 | 专题 / Topic | 模块 / Modules |
 |---|---|
-| 一维比较与存在 / 1D comparison and existence | `OneDim.{Core,ParabolicEngine,ParabolicExistence,CriticalNeumannEngine,DriftDirichlet,DriftTransmission,TransmissionWeakComparison}` |
+| 一维比较与存在 / 1D comparison and existence | `OneDim.{Core,ParabolicEngine,ParabolicExistence,CriticalNeumannEngine,DriftDirichlet,DriftTransmission,TransmissionWeakComparison,DriftCornerDirichlet,BoundaryLayerTools}` |
 | 二维几何与存在 / 2D geometry and existence | `TwoDim.{Core,Comparison,Coordinates,ExistenceContract}` |
 | 谱稳定、边界控制与能量 / Spectral stability, control and energy | `SpectralControl.{Core,SpectralStability,BoundaryControl,GradientEnergyL1}` |
 | 通用条件判定与路由 / Unified requests and routing | `Router.{Catalog,Router1D,Router2D}` |
@@ -80,6 +82,7 @@ export MATHLIB_NO_CACHE_ON_UPDATE=1
 lake --offline build
 lake --offline env lean -DwarningAsError=true examples/FrameworkRouting.lean
 lake --offline env lean -DwarningAsError=true examples/DriftTransmission.lean
+lake --offline env lean -DwarningAsError=true examples/DriftCornerAsymptotics.lean
 lake --offline env lean -DwarningAsError=true checks/FrameworkAxioms.lean
 lake --offline env leanchecker --verbose SingularPerturbation.Framework
 ```
@@ -88,7 +91,7 @@ lake --offline env leanchecker --verbose SingularPerturbation.Framework
 
 ## 验证范围 / Verification scope
 
-独立内核重放覆盖 **27 个生产模块与一个聚合入口**。聚合公理审计读取 **6,950 条序列化常量记录**，对应 **6,931 个不同的常量限定名**，其余 **19 条**与规范常量完全一致。公开索引纳入 **3,974 个**限定名。传递公理只用 `propext`、`Classical.choice`、`Quot.sound`。审计逐对锁定基线继承的 18 条同模块公开类型对私有名引用，不允许新增。拟线性、耦合根及其路由扩展、三个新增一维模块和聚合入口的公开类型无私有名引用。[审计源码](checks/FrameworkAxioms.lean) · [发布元数据](RELEASE.json)
+独立内核重放覆盖 **29 个生产模块与一个聚合入口**。聚合公理审计读取 **7,101 条序列化常量记录**，对应 **7,082 个不同的常量限定名**，其余 **19 条**与规范常量完全一致。公开索引纳入 **4,020 个**限定名。传递公理只用 `propext`、`Classical.choice`、`Quot.sound`。审计逐对锁定基线继承的 18 条同模块公开类型对私有名引用，不允许新增。拟线性、耦合根及其路由扩展、五个新增一维模块和聚合入口的公开类型无私有名引用。[审计源码](checks/FrameworkAxioms.lean) · [发布元数据](RELEASE.json)
 
 - 二维坐标变换、比较与条带构造不构成一般二维弯曲界面 PDE 的存在证明。
 - 移动界面对比与跟踪使用给定界面或附加条件，不从 PDE 自动确定自由前沿；标量匹配反演不解决一般非线性逆问题。

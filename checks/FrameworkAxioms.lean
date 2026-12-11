@@ -41,7 +41,9 @@ private def production : Array Name := #[
   `SingularPerturbation.Framework.Router.M8bExtension,
   `SingularPerturbation.Framework.OneDim.DriftDirichlet,
   `SingularPerturbation.Framework.OneDim.DriftTransmission,
-  `SingularPerturbation.Framework.OneDim.TransmissionWeakComparison]
+  `SingularPerturbation.Framework.OneDim.TransmissionWeakComparison,
+  `SingularPerturbation.Framework.OneDim.DriftCornerDirichlet,
+  `SingularPerturbation.Framework.OneDim.BoundaryLayerTools]
 
 /-- Frozen baseline pairs (public declaration, same-module private type reference). -/
 private def baselinePrivateTypeRefs : Array (Name × Name) := #[
