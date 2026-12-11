@@ -83,4 +83,4 @@ lake --offline env leanchecker --verbose SingularPerturbation.Framework
 
 ## 与归档仓的关系 / Relation to the archive
 
-本仓库仅包含可独立构建和引用的通用框架。较广的历史归档见 [`singular-perturbation-lean`](https://github.com/xzx-yyds/singular-perturbation-lean)；本包不导入或构建归档项目。See [LICENSE](LICENSE), [NOTICE](NOTICE), and [CITATION.cff](CITATION.cff) for licensing and citation.
+本仓库发布可独立构建和引用的奇异摄动通用框架、适用条件与示例。各篇论文的专用形式化另行维护。See [LICENSE](LICENSE), [NOTICE](NOTICE), and [CITATION.cff](CITATION.cff) for licensing and citation.
