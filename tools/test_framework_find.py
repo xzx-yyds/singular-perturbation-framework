@@ -33,6 +33,21 @@ class SearchTests(unittest.TestCase):
                 self.assertEqual(row[0], name)
                 self.assertTrue(row[1].endswith("." + module), row)
 
+    def test_scalar_elliptic_dirichlet_entries(self):
+        for name, module in (
+            ("M8bCoupledRoots.elliptic_1d_monotone_barrier_extremal", "CoupledRoots.Core"),
+            ("M8bCoupledRoots.elliptic_1d_single_corner_barrier_exists", "CoupledRoots.ScalarCornerDirichlet"),
+            ("M8bCoupledRoots.M8bRequest.scalarCornerBarrierExists", "Router.M8bExtension"),
+            ("M7a1D.elliptic_1d_drift_semilinear_exists", "OneDim.DriftDirichlet"),
+            ("M7a1D.elliptic_1d_drift_linear_exists_unique", "OneDim.DriftDirichlet"),
+            ("M7a1D.elliptic_1d_drift_transmission_exists_unique", "OneDim.DriftTransmission"),
+            ("M7a1D.Transmission.comparison", "OneDim.TransmissionWeakComparison"),
+        ):
+            with self.subTest(name=name):
+                row, = self.run_query("--exact", name)
+                self.assertEqual(row[0], name)
+                self.assertTrue(row[1].endswith("." + module), row)
+
     def test_module_filter_alone(self):
         rows = self.run_query("--module", "tWoDiM.cOoRdInAtEs")
         self.assertGreater(len(rows), 1)

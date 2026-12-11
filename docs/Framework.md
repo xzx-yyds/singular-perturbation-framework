@@ -15,6 +15,10 @@
 | `.inapplicable` | 输入不符合所选分支的适用条件。 | The chosen route does not apply; other routes may. |
 | `.noSolution` | 带有对目标命题的严格否证。 | Carries a disproof of the exact target proposition. |
 
+## 单折点 Dirichlet 障碍 / Single-corner Dirichlet barriers
+
+`M8bRequest.scalarCornerBarrierExists` accepts separate interior split points for the lower and upper barriers. Provide continuous barriers, open-side derivatives and one-sided slopes, endpoint brackets, joint continuity on the closed band, and monotonicity of `s ↦ c * s - F x s` on each fiber. The certificate supplies a classical solution between the barriers.
+
 ## 模块对照 / Module map
 
 | 模块（前缀 `SingularPerturbation.Framework.`） | 内容 / Scope | 索引条目 |
@@ -23,6 +27,9 @@
 | [`OneDim.ParabolicEngine`](../SingularPerturbation/Framework/OneDim/ParabolicEngine.lean) | 周期与有限时间窗的比较、夹逼和收缩 / Comparison, enclosure and contraction for periodic and finite-time problems | 84 |
 | [`OneDim.ParabolicExistence`](../SingularPerturbation/Framework/OneDim/ParabolicExistence.lean) | 周期 Dirichlet 解与指数屏障 / Periodic Dirichlet solutions and exponential barriers | 108 |
 | [`OneDim.CriticalNeumannEngine`](../SingularPerturbation/Framework/OneDim/CriticalNeumannEngine.lean) | 临界 Neumann 的均值障碍、有限模态与同均值衰减 / Mean obstruction, finite modes and equal-mean decay for critical Neumann problems | 28 |
+| [`OneDim.DriftDirichlet`](../SingularPerturbation/Framework/OneDim/DriftDirichlet.lean) | 有漂移半线性存在、线性存在唯一及弱比较 / Semilinear drift existence, linear well-posedness and weak comparison | 7 |
+| [`OneDim.DriftTransmission`](../SingularPerturbation/Framework/OneDim/DriftTransmission.lean) | 固定界面线性存在唯一 / Linear fixed-interface well-posedness | 25 |
+| [`OneDim.TransmissionWeakComparison`](../SingularPerturbation/Framework/OneDim/TransmissionWeakComparison.lean) | 双区域线性弱通量比较与上下夹逼 / Two-region linear weak flux comparison and enclosure | 70 |
 | [`TwoDim.Core`](../SingularPerturbation/Framework/TwoDim/Core.lean) | 条带、圆环、闭曲线及二维边界数据 / Strips, annuli, closed curves and 2D boundary data | 411 |
 | [`TwoDim.Comparison`](../SingularPerturbation/Framework/TwoDim/Comparison.lean) | 椭圆和抛物比较、传输比较及指数收缩 / Elliptic and parabolic comparison, transmission comparison and exponential contraction | 93 |
 | [`TwoDim.Coordinates`](../SingularPerturbation/Framework/TwoDim/Coordinates.lean) | 极坐标与管状坐标的拉回和几何系数 / Polar and tubular pullbacks and geometric coefficients | 58 |
@@ -38,14 +45,19 @@
 | [`Quasilinear.Interface`](../SingularPerturbation/Framework/Quasilinear/Interface.lean) | 拟线性比较及移动界面上的传输与收缩 / Quasilinear comparison, moving-interface transmission and contraction | 65 |
 | [`Quasilinear.RobinPeriodicExistence`](../SingularPerturbation/Framework/Quasilinear/RobinPeriodicExistence.lean) | 正定 Robin 的周期存在、区间拉回及拟线性小扰动 / Positive Robin periodic existence, interval transport and small quasilinear perturbations | 232 |
 | [`Router.M8aExtension`](../SingularPerturbation/Framework/Router/M8aExtension.lean) | 正定 Robin、拟线性与移动界面的证书路由 / Certificate routing for positive Robin, quasilinear and moving-interface problems | 141 |
-| [`CoupledRoots.Core`](../SingularPerturbation/Framework/CoupledRoots/Core.lean) | 耦合问题语义、交叉符号及乘积序 / Coupled problem semantics, cross-signs and product orders | 291 |
+| [`CoupledRoots.Core`](../SingularPerturbation/Framework/CoupledRoots/Core.lean) | 耦合问题语义、交叉符号及乘积序 / Coupled problem semantics, cross-signs and product orders | 292 |
+| [`CoupledRoots.ScalarCornerDirichlet`](../SingularPerturbation/Framework/CoupledRoots/ScalarCornerDirichlet.lean) | 单折点障碍的标量 Dirichlet 比较与存在 / Scalar Dirichlet comparison and existence with single-corner barriers | 26 |
 | [`CoupledRoots.CoupledSystems`](../SingularPerturbation/Framework/CoupledRoots/CoupledSystems.lean) | 耦合椭圆比较、存在与重合；耦合抛物收缩 / Coupled elliptic comparison, existence and coincidence; parabolic contraction | 135 |
 | [`CoupledRoots.MultipleRootsExchange`](../SingularPerturbation/Framework/CoupledRoots/MultipleRootsExchange.lean) | 重根幂律层、相交根正则化及 Cauchy 选枝 / Multiple-root power layers, crossing regularization and Cauchy branch selection | 89 |
-| [`Router.M8bExtension`](../SingularPerturbation/Framework/Router/M8bExtension.lean) | 耦合系统、重根和相交根的证书路由与兼容入口 / Certificate routing for coupled systems and root problems with compatible entry points | 312 |
+| [`Router.M8bExtension`](../SingularPerturbation/Framework/Router/M8bExtension.lean) | 耦合系统、重根和相交根的证书路由与兼容入口 / Certificate routing for coupled systems and root problems with compatible entry points | 318 |
 
-入口文件 [`SingularPerturbation.Framework`](../SingularPerturbation/Framework.lean) 仅聚合上述 23 个模块，不定义任何常量。The listed counts are the number of unique public qualified names owned by each module; generated public declarations are included.
+入口文件 [`SingularPerturbation.Framework`](../SingularPerturbation/Framework.lean) 仅聚合上述 27 个模块，不定义任何常量。The listed counts are the number of unique public qualified names owned by each module; generated public declarations are included.
 
 ## 示例能确认什么 / What the examples establish
+
+- **单折点障碍：** [路由示例](../examples/FrameworkRouting.lean)构造 `M8bRequest.scalarCornerBarrierExists` 请求并核对经典解存在证书。
+
+- **固定界面：** [跳跃回归](../examples/DriftTransmission.lean)调用双区间存在唯一性，在单位区间中点、单位跳跃及零外端值下，由闭侧唯一性得到两侧界面值均为 `−1/4`。
 
 - **一维：** 比较请求从给定导数数据和严格跨越条件推出顺序。临界 Neumann 常数正源有非零周期均值，返回带反证的 `.noSolution`。无正定性的 Robin 请求返回 `.missing`，两者不能混同。
 - **二维：** 逐点核对极坐标 Laplacian 拉回。存在路由区分四个层级：分离显式解、非零非齐次构造、给定线性求解与迭代契约、一般闭曲线求解尚未构造。几何变换和比较原理本身不蕴含一般曲线界面的 PDE 存在性。

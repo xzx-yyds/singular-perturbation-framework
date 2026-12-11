@@ -13,18 +13,19 @@ import sys
 ROOT = Path(__file__).resolve().parents[1]
 PREFIX = "SingularPerturbation.Framework"
 GROUPS = {
-    "OneDim": "Core ParabolicEngine ParabolicExistence CriticalNeumannEngine",
+    "OneDim": "Core ParabolicEngine ParabolicExistence CriticalNeumannEngine DriftDirichlet DriftTransmission TransmissionWeakComparison",
     "TwoDim": "Core Comparison Coordinates ExistenceContract",
     "SpectralControl": "Core SpectralStability BoundaryControl GradientEnergyL1",
     "Router": "Catalog Router1D Router2D M8aExtension M8bExtension",
     "Quasilinear": "Core Interface RobinPeriodicExistence",
-    "CoupledRoots": "Core CoupledSystems MultipleRootsExchange",
+    "CoupledRoots": "Core ScalarCornerDirichlet CoupledSystems MultipleRootsExchange",
 }
 PRODUCTION = {f"{PREFIX}.{group}.{name}" for group, names in GROUPS.items() for name in names.split()}
 LIBRARY = PRODUCTION | {PREFIX}
 LIBRARY_FILES = {m.replace(".", "/") + ".lean": m for m in LIBRARY}
 EXAMPLE = "examples/FrameworkRouting.lean"
 CHECK = "checks/FrameworkAxioms.lean"
+REGRESSION = "examples/DriftTransmission.lean"
 TOPICS = {"one-dimensional", "two-dimensional", "spectral-control", "routing", "quasilinear", "coupled-roots"}
 AXIOMS = {"propext", "Classical.choice", "Quot.sound"}
 
@@ -94,8 +95,8 @@ def check(checkout):
         need(sha(ROOT / rel) == digest, f"checksum mismatch: {rel}")
         listed.add(rel)
     need(listed == files - {"SHA256SUMS"}, f"unregistered files: {sorted(files - listed - {'SHA256SUMS'})}")
-    need({p for p in files if p.endswith(".lean")} == LIBRARY_FILES.keys() | {EXAMPLE, CHECK},
-         "expected 23 production modules, one aggregate, the example and the audit")
+    need({p for p in files if p.endswith(".lean")} == LIBRARY_FILES.keys() | {EXAMPLE, REGRESSION, CHECK},
+         f"expected {len(PRODUCTION)} production modules, the aggregate, both examples and the audit")
     for file, module in LIBRARY_FILES.items():
         library_imports(module, file)
     seen_sources = set()
@@ -123,7 +124,7 @@ def check(checkout):
         need(module not in seen and module in PRODUCTION and LIBRARY_FILES.get(path) == module,
              f"invalid module row: {module}")
         need(count.isdecimal() and int(count) == counts[module] > 0, f"incorrect index count: {module}")
-        need(topic in TOPICS and example == EXAMPLE and summary.strip() and keys.strip(),
+        need(topic in TOPICS and example in {EXAMPLE, REGRESSION} and summary.strip() and keys.strip(),
              f"incomplete module metadata: {module}")
         seen.add(module)
         topics.add(topic)

@@ -1183,16 +1183,19 @@ private theorem green_preserves_band {D : Domain1D} {ν c ga gb : ℝ} (hν : 0 
   exact fun x hx => ⟨hlo x hx, hup x hx⟩
 
 set_option maxHeartbeats 1200000 in
-/-- Monotone iteration from both obstacles produces the least and greatest classical solutions in the band. -/
-theorem elliptic_1d_monotone_barrier_extremal {D : Domain1D} {ν c ga gb : ℝ} (hν : 0 < ν) (hc : 0 < c)
-    {α β : ℝ → ℝ} {F : ℝ → ℝ → ℝ} (A : SpaceJet2On D α) (B : SpaceJet2On D β)
+/-- Monotone Green iteration in a forward-invariant band of continuous functions. -/
+theorem elliptic_1d_monotone_green_extremal_of_preserves_band
+    {D : Domain1D} {ν c ga gb : ℝ} (hν : 0 < ν) (hc : 0 < c)
+    {α β : ℝ → ℝ} {F : ℝ → ℝ → ℝ}
+    (hα : ContinuousOn α D.closed) (hβ : ContinuousOn β D.closed)
     (hαβ : ∀ x ∈ D.closed, α x ≤ β x)
-    (hleft : α D.a ≤ ga ∧ ga ≤ β D.a) (hright : α D.b ≤ gb ∧ gb ≤ β D.b)
-    (hA : ∀ x ∈ D.interior, -ν * A.fxx x + F x (α x) ≤ 0)
-    (hB : ∀ x ∈ D.interior, 0 ≤ -ν * B.fxx x + F x (β x))
     (hF : ContinuousOn (fun p : ℝ × ℝ => F p.1 p.2)
       {p | p.1 ∈ D.closed ∧ p.2 ∈ Icc (α p.1) (β p.1)})
-    (hmono : ∀ x ∈ D.closed, MonotoneOn (fun s => c * s - F x s) (Icc (α x) (β x))) :
+    (hmono : ∀ x ∈ D.closed, MonotoneOn (fun s => c * s - F x s) (Icc (α x) (β x)))
+    (hpreserve : ∀ u : ℝ → ℝ, ContinuousOn (fun x => c * u x - F x (u x)) D.closed →
+      (∀ x ∈ D.closed, α x ≤ u x ∧ u x ≤ β x) →
+      ∀ x ∈ D.closed, α x ≤ screenedGreenSolve D ν c ga gb (fun y => c * u y - F y (u y)) x ∧
+        screenedGreenSolve D ν c ga gb (fun y => c * u y - F y (u y)) x ≤ β x) :
     ∃ u v, IsDirichletSemilinearSolution D ν ga gb F u ∧ IsDirichletSemilinearSolution D ν ga gb F v ∧
       (∀ x ∈ D.closed, α x ≤ u x ∧ u x ≤ v x ∧ v x ≤ β x) ∧
       ∀ w, IsDirichletSemilinearSolution D ν ga gb F w →
@@ -1211,20 +1214,14 @@ theorem elliptic_1d_monotone_barrier_extremal {D : Domain1D} {ν c ga gb : ℝ} 
   have hTs : MapsTo T S S := by
     rintro u ⟨huc, hu⟩
     refine ⟨(screenedGreenSolveJet D hν hc ga gb (hfc u hu huc)).continuousOn, ?_⟩
-    apply green_preserves_band hν hc A B ⟨hleft.1, hright.1⟩ ⟨hleft.2, hright.2⟩
-      (fa := f α) (fb := f β) (fun x hx => by dsimp [f, G]; linarith [hA x hx])
-      (fun x hx => by dsimp [f, G]; linarith [hB x hx]) (hfc u hu huc)
-    intro x hx
-    have hxc := Ioo_subset_Icc_self hx
-    exact ⟨hmono x hxc ⟨le_rfl, hαβ x hxc⟩ (hu x hxc) (hu x hxc).1,
-      hmono x hxc (hu x hxc) ⟨hαβ x hxc, le_rfl⟩ (hu x hxc).2⟩
+    exact hpreserve u (hfc u hu huc) hu
   have hTmono {u v : ℝ → ℝ} (hu : u ∈ S) (hv : v ∈ S) (hle : ∀ x ∈ D.closed, u x ≤ v x) :
       ∀ x ∈ D.closed, T u x ≤ T v x := screenedGreenSolve_mono hν hc
     (hfc u hu.2 hu.1) (hfc v hv.2 hv.1) le_rfl le_rfl (fun x hx => hmono x hx (hu.2 x hx) (hv.2 x hx) (hle x hx))
   let a := fun n => T^[n] α
   let b := fun n => T^[n] β
-  have ha0 : α ∈ S := ⟨A.continuousOn, fun x hx => ⟨le_rfl, hαβ x hx⟩⟩
-  have hb0 : β ∈ S := ⟨B.continuousOn, fun x hx => ⟨hαβ x hx, le_rfl⟩⟩
+  have ha0 : α ∈ S := ⟨hα, fun x hx => ⟨le_rfl, hαβ x hx⟩⟩
+  have hb0 : β ∈ S := ⟨hβ, fun x hx => ⟨hαβ x hx, le_rfl⟩⟩
   have ha (n : ℕ) : a n ∈ S := hTs.iterate n ha0
   have hb (n : ℕ) : b n ∈ S := hTs.iterate n hb0
   have hasucc (n : ℕ) : a (n + 1) = T (a n) := Function.iterate_succ_apply' T n α
@@ -1325,6 +1322,32 @@ theorem elliptic_1d_monotone_barrier_extremal {D : Domain1D} {ν c ga gb : ℝ} 
     exact fun x hx => ⟨le_of_tendsto (hlu x hx) (Eventually.of_forall fun n => (hseq n x hx).1),
       ge_of_tendsto (hlv x hx) (Eventually.of_forall fun n => (hseq n x hx).2)⟩
   exact ⟨u, v, huw, hvw, fun x hx => ⟨(hu x hx).1, (htrap v hvw hv x hx).1, (hv x hx).2⟩, htrap⟩
+
+/-- Monotone iteration from both obstacles produces the least and greatest classical solutions in the band. -/
+theorem elliptic_1d_monotone_barrier_extremal {D : Domain1D} {ν c ga gb : ℝ} (hν : 0 < ν) (hc : 0 < c)
+    {α β : ℝ → ℝ} {F : ℝ → ℝ → ℝ} (A : SpaceJet2On D α) (B : SpaceJet2On D β)
+    (hαβ : ∀ x ∈ D.closed, α x ≤ β x)
+    (hleft : α D.a ≤ ga ∧ ga ≤ β D.a) (hright : α D.b ≤ gb ∧ gb ≤ β D.b)
+    (hA : ∀ x ∈ D.interior, -ν * A.fxx x + F x (α x) ≤ 0)
+    (hB : ∀ x ∈ D.interior, 0 ≤ -ν * B.fxx x + F x (β x))
+    (hF : ContinuousOn (fun p : ℝ × ℝ => F p.1 p.2)
+      {p | p.1 ∈ D.closed ∧ p.2 ∈ Icc (α p.1) (β p.1)})
+    (hmono : ∀ x ∈ D.closed, MonotoneOn (fun s => c * s - F x s) (Icc (α x) (β x))) :
+    ∃ u v, IsDirichletSemilinearSolution D ν ga gb F u ∧ IsDirichletSemilinearSolution D ν ga gb F v ∧
+      (∀ x ∈ D.closed, α x ≤ u x ∧ u x ≤ v x ∧ v x ≤ β x) ∧
+      ∀ w, IsDirichletSemilinearSolution D ν ga gb F w →
+        (∀ x ∈ D.closed, α x ≤ w x ∧ w x ≤ β x) →
+        ∀ x ∈ D.closed, u x ≤ w x ∧ w x ≤ v x := by
+  apply elliptic_1d_monotone_green_extremal_of_preserves_band hν hc A.continuousOn B.continuousOn
+    hαβ hF hmono
+  intro u hfu hu
+  apply green_preserves_band hν hc A B ⟨hleft.1, hright.1⟩ ⟨hleft.2, hright.2⟩
+    (fa := fun x => c * α x - F x (α x)) (fb := fun x => c * β x - F x (β x))
+    (fun x hx => by linarith [hA x hx]) (fun x hx => by linarith [hB x hx]) hfu
+  intro x hx
+  have hxc := Ioo_subset_Icc_self hx
+  exact ⟨hmono x hxc ⟨le_rfl, hαβ x hxc⟩ (hu x hxc) (hu x hxc).1,
+    hmono x hxc (hu x hxc) ⟨hαβ x hxc, le_rfl⟩ (hu x hxc).2⟩
 
 /-- No-drift Dirichlet comparison only needs a weak reaction inequality where the order is reversed. -/
 theorem elliptic_1d_dirichlet_semilinear_comparison {D : Domain1D} {ν : ℝ} (hν : 0 < ν)

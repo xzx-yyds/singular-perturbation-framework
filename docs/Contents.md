@@ -2,6 +2,13 @@
 
 入口 / Точка входа / Entry point: [`SingularPerturbation.Framework`](../SingularPerturbation/Framework.lean)
 
+## 标量 Dirichlet 存在性 / Скалярная задача Дирихле / Scalar Dirichlet existence
+
+- 无漂移 / Без сноса / Without drift. [`M8bCoupledRoots.elliptic_1d_monotone_barrier_extremal`](../SingularPerturbation/Framework/CoupledRoots/Core.lean#L1327).
+- 单折点障碍 / Барьеры с одним изломом / Single-corner barriers. [`M8bRequest.scalarCornerBarrierExists`](../SingularPerturbation/Framework/Router/M8bExtension.lean#L533) · [Lean example](../examples/FrameworkRouting.lean).
+- 有漂移 / Со сносом / With drift. [`M7a1D.elliptic_1d_drift_semilinear_exists`](../SingularPerturbation/Framework/OneDim/DriftDirichlet.lean#L54), [`M7a1D.elliptic_1d_drift_linear_exists_unique`](../SingularPerturbation/Framework/OneDim/DriftDirichlet.lean#L320).
+- 固定界面 / Фиксированный интерфейс / Fixed interface. [`M7a1D.elliptic_1d_drift_transmission_exists_unique`](../SingularPerturbation/Framework/OneDim/DriftTransmission.lean#L79).
+
 ## 一维框架 / Одномерные задачи / One-dimensional problems
 
 | Lean module | 中文 | Русский | English |
@@ -10,6 +17,9 @@
 | [`OneDim.ParabolicEngine`](../SingularPerturbation/Framework/OneDim/ParabolicEngine.lean) | 周期与有限时间窗的比较、夹逼和收缩 | Сравнение и сжатие для периодических задач и на конечном интервале времени | Comparison, enclosure and contraction for periodic and finite-time problems |
 | [`OneDim.ParabolicExistence`](../SingularPerturbation/Framework/OneDim/ParabolicExistence.lean) | 周期 Dirichlet 解与指数屏障 | Периодические решения задачи Дирихле и экспоненциальные барьеры | Periodic Dirichlet solutions and exponential barriers |
 | [`OneDim.CriticalNeumannEngine`](../SingularPerturbation/Framework/OneDim/CriticalNeumannEngine.lean) | 临界 Neumann 的均值障碍、有限模态与同均值衰减 | Условие на среднее, конечные моды и затухание для критической задачи Неймана | Mean obstruction, finite modes and equal-mean decay for critical Neumann problems |
+| [`OneDim.DriftDirichlet`](../SingularPerturbation/Framework/OneDim/DriftDirichlet.lean) | 有漂移半线性存在、线性存在唯一及弱比较 | Существование для полулинейной задачи со сносом, линейная разрешимость и слабое сравнение | Semilinear drift existence, linear well-posedness and weak comparison |
+| [`OneDim.DriftTransmission`](../SingularPerturbation/Framework/OneDim/DriftTransmission.lean) | 给定通量跳跃的固定界面线性存在唯一 | Линейная задача с фиксированным интерфейсом и заданным скачком потока | Linear fixed-interface well-posedness with a prescribed flux jump |
+| [`OneDim.TransmissionWeakComparison`](../SingularPerturbation/Framework/OneDim/TransmissionWeakComparison.lean) | 双区域线性弱通量比较与上下夹逼 | Слабое сравнение и двусторонние оценки для двух областей | Two-region linear weak flux comparison and enclosure |
 
 ## 二维几何与存在 / Двумерная геометрия и существование / Two-dimensional geometry and existence
 
@@ -51,6 +61,7 @@
 | Lean module | 中文 | Русский | English |
 |---|---|---|---|
 | [`CoupledRoots.Core`](../SingularPerturbation/Framework/CoupledRoots/Core.lean) | 耦合问题语义、交叉符号及乘积序 | Постановка связанных задач, знаки перекрёстных членов и порядок на произведении | Coupled problem semantics, cross-signs and product orders |
+| [`CoupledRoots.ScalarCornerDirichlet`](../SingularPerturbation/Framework/CoupledRoots/ScalarCornerDirichlet.lean) | 单折点障碍的标量 Dirichlet 比较与存在 | Сравнение и существование в скалярной задаче Дирихле с барьерами с одним изломом | Scalar Dirichlet comparison and existence with single-corner barriers |
 | [`CoupledRoots.CoupledSystems`](../SingularPerturbation/Framework/CoupledRoots/CoupledSystems.lean) | 耦合椭圆比较、存在与重合；耦合抛物收缩 | Сравнение и существование для связанных эллиптических систем; параболическое сжатие | Coupled elliptic comparison, existence and coincidence; parabolic contraction |
 | [`CoupledRoots.MultipleRootsExchange`](../SingularPerturbation/Framework/CoupledRoots/MultipleRootsExchange.lean) | 重根幂律层、相交根正则化及 Cauchy 选枝 | Степенные слои при кратных корнях, регуляризация пересечения и выбор ветви в задаче Коши | Multiple-root power layers, crossing regularization and Cauchy branch selection |
 | [`Router.M8bExtension`](../SingularPerturbation/Framework/Router/M8bExtension.lean) | 耦合系统、重根和相交根的证书路由与兼容入口 | Сертификаты для связанных систем, кратных и пересекающихся корней; совместимость маршрутов | Certificate routing for coupled systems and root problems with compatible entry points |

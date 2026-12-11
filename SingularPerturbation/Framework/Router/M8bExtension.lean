@@ -5,6 +5,7 @@ Authors: 熊祝萱 (Zhuxuan Xiong)
 -/
 
 import SingularPerturbation.Framework.CoupledRoots.MultipleRootsExchange
+import SingularPerturbation.Framework.CoupledRoots.ScalarCornerDirichlet
 import SingularPerturbation.Framework.Router.M8aExtension
 
 namespace M8bCoupledRoots
@@ -529,6 +530,22 @@ inductive M8bRequest : FrameworkGoal → Prop → Type (max (u + 1) (v + 1))
       M8bRequest .existence1D (A1RegularizedBVPTarget h0 q0 Q0 Q1 Q2 q)
   | cauchyStripWitnessMissing {a b u0 α β F} :
       M8bRequest .existence1D (CauchyStripTarget a b u0 α β F)
+  | scalarCornerBarrierExists {D : Domain1D} {ν c ga gb tα tβ : ℝ} (hν : 0 < ν) (hc : 0 < c)
+    {α β : ℝ → ℝ} {F : ℝ → ℝ → ℝ}
+    (A : SingleCornerJet D tα α) (B : SingleCornerJet D tβ β)
+    (htα : tα ∈ D.interior) (htβ : tβ ∈ D.interior)
+    (hαβ : ∀ x ∈ D.closed, α x ≤ β x)
+    (hleft : α D.a ≤ ga ∧ ga ≤ β D.a) (hright : α D.b ≤ gb ∧ gb ≤ β D.b)
+    (hjumpA : A.fxL tα ≤ A.fxR tα) (hjumpB : B.fxR tβ ≤ B.fxL tβ)
+    (hAL : ∀ x ∈ Ioo D.a tα, F x (α x) ≤ ν * A.fxxL x)
+    (hAR : ∀ x ∈ Ioo tα D.b, F x (α x) ≤ ν * A.fxxR x)
+    (hBL : ∀ x ∈ Ioo D.a tβ, ν * B.fxxL x ≤ F x (β x))
+    (hBR : ∀ x ∈ Ioo tβ D.b, ν * B.fxxR x ≤ F x (β x))
+    (hF : ContinuousOn (fun p : ℝ × ℝ => F p.1 p.2)
+      {p | p.1 ∈ D.closed ∧ p.2 ∈ Icc (α p.1) (β p.1)})
+    (hmono : ∀ x ∈ D.closed, MonotoneOn (fun s => c * s - F x s) (Icc (α x) (β x))) :
+    M8bRequest .existence1D (∃ u, IsDirichletSemilinearSolution D ν ga gb F u ∧
+      ∀ x ∈ D.closed, α x ≤ u x ∧ u x ≤ β x)
 
 def M8bRequest.ofM7Full {g Target} (req : FrameworkRequest.{u,v} g Target) : M8bRequest g Target :=
   .ofM8a (.ofM7Full req)
@@ -610,6 +627,10 @@ noncomputable def routeM8b {g : FrameworkGoal} {Target : Prop} :
   | .multipleRootBVPWitnessMissing => unifiedMissing (.witnessNotProvided "multiple-root BVP data") .unconditional
   | .a1RegularizedBVPWitnessMissing => unifiedMissing (.witnessNotProvided "regularized crossing BVP data") .unconditional
   | .cauchyStripWitnessMissing => unifiedMissing (.witnessNotProvided "Cauchy strip data") .unconditional
+  | @M8bRequest.scalarCornerBarrierExists D ν c ga gb tα tβ hν hc α β F A B htα htβ
+      hαβ hleft hright hjumpA hjumpB hAL hAR hBL hBR hF hmono =>
+    certify (@elliptic_1d_single_corner_barrier_exists D ν c ga gb tα tβ hν hc α β F A B htα htβ
+      hαβ hleft hright hjumpA hjumpB hAL hAR hBL hBR hF hmono)
 
 theorem routeM8b_ofM8a_eq {g Target} (req : M8aRobinQL.M8aRequest.{u,v} g Target) :
     routeM8b (.ofM8a req) = M8aRobinQL.routeM8a req := rfl

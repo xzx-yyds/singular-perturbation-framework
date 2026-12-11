@@ -24,6 +24,10 @@ import SingularPerturbation.Framework.Quasilinear.Interface
 import SingularPerturbation.Framework.Quasilinear.RobinPeriodicExistence
 import SingularPerturbation.Framework.Router.M8aExtension
 import SingularPerturbation.Framework.CoupledRoots.Core
+import SingularPerturbation.Framework.CoupledRoots.ScalarCornerDirichlet
 import SingularPerturbation.Framework.CoupledRoots.CoupledSystems
 import SingularPerturbation.Framework.CoupledRoots.MultipleRootsExchange
 import SingularPerturbation.Framework.Router.M8bExtension
+import SingularPerturbation.Framework.OneDim.DriftDirichlet
+import SingularPerturbation.Framework.OneDim.DriftTransmission
+import SingularPerturbation.Framework.OneDim.TransmissionWeakComparison

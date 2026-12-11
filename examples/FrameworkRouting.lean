@@ -626,6 +626,29 @@ theorem cauchyBranchSelection : ∃ εstar ∈ Ioc (0 : ℝ) 1, ∀ ε ∈ Ioc 0
     rw [zero_add, mul_one, show ((2 + 1 + 1) / 1 : ℝ) = 4 by norm_num] at H
     exact H
 
+/-- The corner route certifies a classical solution between two barriers,
+    whose split points may differ. -/
+example {D : Domain1D} {ν c ga gb tα tβ : ℝ} (hν : 0 < ν) (hc : 0 < c)
+    {α β : ℝ → ℝ} {F : ℝ → ℝ → ℝ}
+    (A : SingleCornerJet D tα α) (B : SingleCornerJet D tβ β)
+    (htα : tα ∈ D.interior) (htβ : tβ ∈ D.interior)
+    (hαβ : ∀ x ∈ D.closed, α x ≤ β x)
+    (hleft : α D.a ≤ ga ∧ ga ≤ β D.a) (hright : α D.b ≤ gb ∧ gb ≤ β D.b)
+    (hjumpA : A.fxL tα ≤ A.fxR tα) (hjumpB : B.fxR tβ ≤ B.fxL tβ)
+    (hAL : ∀ x ∈ Ioo D.a tα, F x (α x) ≤ ν * A.fxxL x)
+    (hAR : ∀ x ∈ Ioo tα D.b, F x (α x) ≤ ν * A.fxxR x)
+    (hBL : ∀ x ∈ Ioo D.a tβ, ν * B.fxxL x ≤ F x (β x))
+    (hBR : ∀ x ∈ Ioo tβ D.b, ν * B.fxxR x ≤ F x (β x))
+    (hF : ContinuousOn (fun p : ℝ × ℝ => F p.1 p.2)
+      {p | p.1 ∈ D.closed ∧ p.2 ∈ Icc (α p.1) (β p.1)})
+    (hmono : ∀ x ∈ D.closed, MonotoneOn (fun s => c * s - F x s) (Icc (α x) (β x))) :
+    ∃ u, IsDirichletSemilinearSolution D ν ga gb F u ∧
+      ∀ x ∈ D.closed, α x ≤ u x ∧ u x ≤ β x := by
+  let req := M8bRequest.scalarCornerBarrierExists.{0,0} hν hc A B htα htβ
+    hαβ hleft hright hjumpA hjumpB hAL hAR hBL hBR hF hmono
+  have hcert : (routeM8b req).outcome.isCertified := rfl
+  exact (routeM8b req).certified_proof hcert
+
 example : routeM8b (.ofM8a robinUnitRequest) = routeM8a robinUnitRequest :=
   routeM8b_ofM8a_eq _
 
@@ -633,6 +656,12 @@ example : routeM8b (.ofM7Full oldRobinRequest) = routeFramework oldRobinRequest 
   routeM8b_ofM7Full_eq _
 
 end CoupledEquations
+
+-- The scalar drift and weak interface comparison entries also resolve from the aggregate.
+#check M7a1D.elliptic_1d_drift_semilinear_exists
+#check M7a1D.elliptic_1d_drift_linear_exists_unique
+#check M7a1D.Transmission.comparison
+#check M7a1D.Transmission.squeeze
 
 end
 end FrameworkRouting
