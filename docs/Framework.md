@@ -38,10 +38,17 @@
 | [`OneDim.TransmissionWeakComparison`](../SingularPerturbation/Framework/OneDim/TransmissionWeakComparison.lean) | 双区域线性弱通量比较与上下夹逼 / Two-region linear weak flux comparison and enclosure | 70 |
 | [`OneDim.DriftCornerDirichlet`](../SingularPerturbation/Framework/OneDim/DriftCornerDirichlet.lean) | 有漂移的单折点 Dirichlet 障碍 / Drift Dirichlet existence with single-corner barriers | 3 |
 | [`OneDim.BoundaryLayerTools`](../SingularPerturbation/Framework/OneDim/BoundaryLayerTools.lean) | 双区域固定界面内层与一致 O(ε) 误差 / Fixed-interface interior layers and uniform O(ε) error | 43 |
+| [`OneDim.PartitionWall`](../SingularPerturbation/Framework/OneDim/PartitionWall.lean) | 严格有限网格、闭格粘贴连续性与指数折角扰动墙 / Strict finite grids, closed-cell continuity pasting and exponential hinge walls | 39 |
+| [`OneDim.PiecewiseComparison`](../SingularPerturbation/Framework/OneDim/PiecewiseComparison.lean) | 双区域有限分段弱通量比较原理 / Two-region finite-partition weak flux comparison | 55 |
+| [`OneDim.PiecewiseOuterSegments`](../SingularPerturbation/Framework/OneDim/PiecewiseOuterSegments.lean) | 分段 C¹ 源积分因子外解的闭侧正则性与一致曲率界 / Closed-side regularity and uniform curvature bounds for integrating-factor outer solutions over piecewise C¹ sources | 17 |
+| [`OneDim.GeneralTransmission`](../SingularPerturbation/Framework/OneDim/GeneralTransmission.lean) | 变漂移非单位固定权分段 C¹ 源双区域传输存在唯一与一致 O(ε) 误差 / Existence, uniqueness and uniform O(ε) error for variable-drift, fixed-weight, piecewise-C¹-source transmission problems | 82 |
+| [`OneDim.CompositeJetDifference`](../SingularPerturbation/Framework/OneDim/CompositeJetDifference.lean) | 三阶复合函数差的多项式增长与指数衰减一致估计 / Uniform third-order composite jet difference estimate preserving exponential decay | 11 |
 | [`TwoDim.Core`](../SingularPerturbation/Framework/TwoDim/Core.lean) | 条带、圆环、闭曲线及二维边界数据 / Strips, annuli, closed curves and 2D boundary data | 411 |
 | [`TwoDim.Comparison`](../SingularPerturbation/Framework/TwoDim/Comparison.lean) | 椭圆和抛物比较、传输比较及指数收缩 / Elliptic and parabolic comparison, transmission comparison and exponential contraction | 93 |
 | [`TwoDim.Coordinates`](../SingularPerturbation/Framework/TwoDim/Coordinates.lean) | 极坐标与管状坐标的拉回和几何系数 / Polar and tubular pullbacks and geometric coefficients | 58 |
 | [`TwoDim.ExistenceContract`](../SingularPerturbation/Framework/TwoDim/ExistenceContract.lean) | 条带分离模态、非零非齐次构造及条件存在 / Separable strip modes, nonzero inhomogeneous constructions and conditional existence | 220 |
+| [`TwoDim.StripFourierSeries`](../SingularPerturbation/Framework/TwoDim/StripFourierSeries.lean) | 二维 2π-周期条带无穷余弦与正弦模态级数存在唯一性 / Infinite cosine/sine Fourier modal existence and uniqueness on a 2π-periodic strip | 93 |
+| [`TwoDim.StripCompositeAsymptotics`](../SingularPerturbation/Framework/TwoDim/StripCompositeAsymptotics.lean) | 周期条带 Dirichlet 扰动比较与全正参数显式 O(ε²) 复合渐近误差 / Periodic strip Dirichlet perturbation error and all-positive-parameter explicit O(ε²) composite error | 77 |
 | [`SpectralControl.Core`](../SingularPerturbation/Framework/SpectralControl/Core.lean) | 固定参数和一致衰减的定义、边界控制角色 / Definitions of fixed-parameter and uniform decay and boundary-control roles | 133 |
 | [`SpectralControl.SpectralStability`](../SingularPerturbation/Framework/SpectralControl/SpectralStability.lean) | 负特征模谱逃逸、障碍衰减与抽象谱条件 / Negative-eigenmode escape, barrier decay and abstract spectral conditions | 182 |
 | [`SpectralControl.BoundaryControl`](../SingularPerturbation/Framework/SpectralControl/BoundaryControl.lean) | 给定界面值反演、扰动误差与条件跟踪 / Inverse control for a prescribed interface value, error bounds and conditional tracking | 7 |
@@ -59,7 +66,7 @@
 | [`CoupledRoots.MultipleRootsExchange`](../SingularPerturbation/Framework/CoupledRoots/MultipleRootsExchange.lean) | 重根幂律层、相交根正则化及 Cauchy 选枝 / Multiple-root power layers, crossing regularization and Cauchy branch selection | 89 |
 | [`Router.M8bExtension`](../SingularPerturbation/Framework/Router/M8bExtension.lean) | 耦合系统、重根和相交根的证书路由与兼容入口 / Certificate routing for coupled systems and root problems with compatible entry points | 318 |
 
-入口文件 [`SingularPerturbation.Framework`](../SingularPerturbation/Framework.lean) 仅聚合上述 29 个模块，不定义任何常量。The listed counts are the number of unique public qualified names owned by each module; generated public declarations are included.
+入口文件 [`SingularPerturbation.Framework`](../SingularPerturbation/Framework.lean) 仅聚合上述 36 个模块，不定义任何常量。The listed counts are the number of unique public qualified names owned by each module; generated public declarations are included.
 
 ## 示例能确认什么 / What the examples establish
 

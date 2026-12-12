@@ -13,8 +13,8 @@ import sys
 ROOT = Path(__file__).resolve().parents[1]
 PREFIX = "SingularPerturbation.Framework"
 GROUPS = {
-    "OneDim": "Core ParabolicEngine ParabolicExistence CriticalNeumannEngine DriftDirichlet DriftTransmission TransmissionWeakComparison DriftCornerDirichlet BoundaryLayerTools",
-    "TwoDim": "Core Comparison Coordinates ExistenceContract",
+    "OneDim": "Core ParabolicEngine ParabolicExistence CriticalNeumannEngine DriftDirichlet DriftTransmission TransmissionWeakComparison DriftCornerDirichlet BoundaryLayerTools PartitionWall PiecewiseComparison PiecewiseOuterSegments GeneralTransmission CompositeJetDifference",
+    "TwoDim": "Core Comparison Coordinates ExistenceContract StripFourierSeries StripCompositeAsymptotics",
     "SpectralControl": "Core SpectralStability BoundaryControl GradientEnergyL1",
     "Router": "Catalog Router1D Router2D M8aExtension M8bExtension",
     "Quasilinear": "Core Interface RobinPeriodicExistence",

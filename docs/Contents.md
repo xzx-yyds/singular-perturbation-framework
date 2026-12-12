@@ -10,6 +10,8 @@
 - 固定界面 / Фиксированный интерфейс / Fixed interface. [`M7a1D.elliptic_1d_drift_transmission_exists_unique`](../SingularPerturbation/Framework/OneDim/DriftTransmission.lean#L79).
 - 有漂移的折角障碍 / Барьеры с изломами при наличии сноса / Corner barriers with drift. [`M7a1D.elliptic_1d_drift_single_corner_barrier_exists`](../SingularPerturbation/Framework/OneDim/DriftCornerDirichlet.lean#L97).
 - 一致内层误差 / Равномерная погрешность внутреннего слоя / Uniform interior-layer error. [`two_region_interior_layer_asymptotic_error`](../SingularPerturbation/Framework/OneDim/BoundaryLayerTools.lean#L410) (`ε > 0`); [`two_region_interior_layer_asymptotic_error_on_Ioc`](../SingularPerturbation/Framework/OneDim/BoundaryLayerTools.lean#L741) (`ε ∈ (0, ε₀]`). Both sides share the bulk diffusion `ε`, with independent positive interface flux weights `κL, κR`; one `C ≥ 0` works for all positive `ε`.
+- 一般分段源传输一致误差 / Общая равномерная оценка для кусочно-гладкого источника / General piecewise-smooth-source transmission uniform error. [`general_two_region_transmission_uniform_error`](../SingularPerturbation/Framework/OneDim/GeneralTransmission.lean#L666) (variable converging `C¹` drifts, fixed weights `wL, wR > 0`, arbitrary jump `J`, piecewise `C¹` sources on finite grids).
+- 三阶复合函数差估计 / Оценка разности сложных функций третьего порядка / Third-order composite jet difference estimate. [`jetDifference`](../SingularPerturbation/Framework/OneDim/CompositeJetDifference.lean#L199).
 
 ## 一维框架 / Одномерные задачи / One-dimensional problems
 
@@ -24,6 +26,11 @@
 | [`OneDim.TransmissionWeakComparison`](../SingularPerturbation/Framework/OneDim/TransmissionWeakComparison.lean) | 双区域线性弱通量比较与上下夹逼 | Слабое сравнение и двусторонние оценки для двух областей | Two-region linear weak flux comparison and enclosure |
 | [`OneDim.DriftCornerDirichlet`](../SingularPerturbation/Framework/OneDim/DriftCornerDirichlet.lean) | 有漂移的单折点 Dirichlet 障碍 | Барьеры с изломами для задачи Дирихле со сносом | Drift Dirichlet existence with single-corner barriers |
 | [`OneDim.BoundaryLayerTools`](../SingularPerturbation/Framework/OneDim/BoundaryLayerTools.lean) | 双区域固定界面内层与一致 O(ε) 误差 | Внутренний слой на фиксированном интерфейсе и равномерная оценка O(ε) | Fixed-interface interior layers and uniform O(ε) error |
+| [`OneDim.PartitionWall`](../SingularPerturbation/Framework/OneDim/PartitionWall.lean) | 严格有限网格、闭格粘贴连续性与指数折角扰动墙 | Конечные разбиения, склейка непрерывности и экспоненциальный барьер с изломами | Strict finite grids, closed-cell continuity pasting and exponential hinge walls |
+| [`OneDim.PiecewiseComparison`](../SingularPerturbation/Framework/OneDim/PiecewiseComparison.lean) | 双区域有限分段弱通量比较原理 | Слабое сравнение потоков на конечных разбиениях двух областей | Two-region finite-partition weak flux comparison |
+| [`OneDim.PiecewiseOuterSegments`](../SingularPerturbation/Framework/OneDim/PiecewiseOuterSegments.lean) | 分段 C¹ 源积分因子外解正则性与一致曲率界 | Регулярность внешнего решения с интегрирующим множителем для кусочно-C¹ источника | Regularity and uniform curvature bounds for outer solutions with piecewise C¹ sources |
+| [`OneDim.GeneralTransmission`](../SingularPerturbation/Framework/OneDim/GeneralTransmission.lean) | 变漂移非单位固定权分段 C¹ 源双区域传输存在唯一与一致 O(ε) 误差 | Существование, единственность и равномерная оценка O(ε) для переменного дрейфа и кусочно-C¹ источника | Variable-drift, fixed-weight, piecewise-C¹-source transmission existence, uniqueness and O(ε) error |
+| [`OneDim.CompositeJetDifference`](../SingularPerturbation/Framework/OneDim/CompositeJetDifference.lean) | 三阶复合函数差保持指数衰减的一致估计 | Равномерная оценка разности композиций до третьего порядка с сохранением экспоненциального затухания | Uniform third-order composite jet difference estimate preserving exponential decay |
 
 ## 二维几何与存在 / Двумерная геометрия и существование / Two-dimensional geometry and existence
 
@@ -33,6 +40,8 @@
 | [`TwoDim.Comparison`](../SingularPerturbation/Framework/TwoDim/Comparison.lean) | 椭圆和抛物比较、传输比较及指数收缩 | Эллиптическое и параболическое сравнение, задачи сопряжения и экспоненциальное сжатие | Elliptic and parabolic comparison, transmission comparison and exponential contraction |
 | [`TwoDim.Coordinates`](../SingularPerturbation/Framework/TwoDim/Coordinates.lean) | 极坐标与管状坐标的拉回和几何系数 | Переход к полярным и трубчатым координатам и геометрические коэффициенты | Polar and tubular pullbacks and geometric coefficients |
 | [`TwoDim.ExistenceContract`](../SingularPerturbation/Framework/TwoDim/ExistenceContract.lean) | 条带分离模态、非零非齐次构造及条件存在 | Разделяющиеся моды в полосе, ненулевые неоднородные решения и условное существование | Separable strip modes, nonzero inhomogeneous constructions and conditional existence |
+| [`TwoDim.StripFourierSeries`](../SingularPerturbation/Framework/TwoDim/StripFourierSeries.lean) | 二维 2π-周期条带无穷余弦与正弦模态级数存在唯一性 | Бесконечные ряды Фурье (косинусы и синусы) на 2π-периодической полосе | Infinite cosine/sine Fourier series existence and uniqueness on a 2π-periodic strip |
+| [`TwoDim.StripCompositeAsymptotics`](../SingularPerturbation/Framework/TwoDim/StripCompositeAsymptotics.lean) | 周期条带 Dirichlet 扰动误差与全正参数显式 O(ε²) 复合渐近 | Оценки возмущений и равномерная аппроксимация O(ε²) на периодической полосе | Periodic strip Dirichlet perturbation error and uniform O(ε²) composite asymptotics |
 
 ## 谱稳定、控制与能量 / Спектральная устойчивость, управление и энергия / Spectral stability, control and energy
 

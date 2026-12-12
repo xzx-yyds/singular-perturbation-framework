@@ -33,3 +33,10 @@ import SingularPerturbation.Framework.OneDim.DriftTransmission
 import SingularPerturbation.Framework.OneDim.TransmissionWeakComparison
 import SingularPerturbation.Framework.OneDim.DriftCornerDirichlet
 import SingularPerturbation.Framework.OneDim.BoundaryLayerTools
+import SingularPerturbation.Framework.OneDim.PartitionWall
+import SingularPerturbation.Framework.OneDim.PiecewiseComparison
+import SingularPerturbation.Framework.OneDim.PiecewiseOuterSegments
+import SingularPerturbation.Framework.OneDim.GeneralTransmission
+import SingularPerturbation.Framework.OneDim.CompositeJetDifference
+import SingularPerturbation.Framework.TwoDim.StripFourierSeries
+import SingularPerturbation.Framework.TwoDim.StripCompositeAsymptotics

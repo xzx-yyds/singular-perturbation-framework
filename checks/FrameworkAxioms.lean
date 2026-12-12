@@ -43,7 +43,14 @@ private def production : Array Name := #[
   `SingularPerturbation.Framework.OneDim.DriftTransmission,
   `SingularPerturbation.Framework.OneDim.TransmissionWeakComparison,
   `SingularPerturbation.Framework.OneDim.DriftCornerDirichlet,
-  `SingularPerturbation.Framework.OneDim.BoundaryLayerTools]
+  `SingularPerturbation.Framework.OneDim.BoundaryLayerTools,
+  `SingularPerturbation.Framework.OneDim.PartitionWall,
+  `SingularPerturbation.Framework.OneDim.PiecewiseComparison,
+  `SingularPerturbation.Framework.OneDim.PiecewiseOuterSegments,
+  `SingularPerturbation.Framework.OneDim.GeneralTransmission,
+  `SingularPerturbation.Framework.OneDim.CompositeJetDifference,
+  `SingularPerturbation.Framework.TwoDim.StripFourierSeries,
+  `SingularPerturbation.Framework.TwoDim.StripCompositeAsymptotics]
 
 /-- Frozen baseline pairs (public declaration, same-module private type reference). -/
 private def baselinePrivateTypeRefs : Array (Name × Name) := #[
