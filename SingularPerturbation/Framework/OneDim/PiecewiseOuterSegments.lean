@@ -2,14 +2,14 @@
 Copyright 熊祝萱 (Zhuxuan Xiong). All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: 熊祝萱 (Zhuxuan Xiong)
-Adapted FTC and integrating factor steps from BoundaryLayerTools.lean.
 -/
 
 import Mathlib
 import SingularPerturbation.Framework.OneDim.BoundaryLayerTools
 import SingularPerturbation.Framework.OneDim.PartitionWall
 
-/-! Regularity of integrating-factor outer solutions over piecewise `C¹` sources. -/
+/-! Regularity of integrating-factor outer solutions over piecewise `C¹` sources.
+Adapted FTC and integrating factor steps from `BoundaryLayerTools.lean`. -/
 
 set_option autoImplicit false
 

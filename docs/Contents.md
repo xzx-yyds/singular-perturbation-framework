@@ -11,7 +11,8 @@
 - 有漂移的折角障碍 / Барьеры с изломами при наличии сноса / Corner barriers with drift. [`M7a1D.elliptic_1d_drift_single_corner_barrier_exists`](../SingularPerturbation/Framework/OneDim/DriftCornerDirichlet.lean#L97).
 - 一致内层误差 / Равномерная погрешность внутреннего слоя / Uniform interior-layer error. [`two_region_interior_layer_asymptotic_error`](../SingularPerturbation/Framework/OneDim/BoundaryLayerTools.lean#L410) (`ε > 0`); [`two_region_interior_layer_asymptotic_error_on_Ioc`](../SingularPerturbation/Framework/OneDim/BoundaryLayerTools.lean#L741) (`ε ∈ (0, ε₀]`). Both sides share the bulk diffusion `ε`, with independent positive interface flux weights `κL, κR`; one `C ≥ 0` works for all positive `ε`.
 - 一般分段源传输一致误差 / Общая равномерная оценка для кусочно-гладкого источника / General piecewise-smooth-source transmission uniform error. [`general_two_region_transmission_uniform_error`](../SingularPerturbation/Framework/OneDim/GeneralTransmission.lean#L666) (variable converging `C¹` drifts, fixed weights `wL, wR > 0`, arbitrary jump `J`, piecewise `C¹` sources on finite grids).
-- 三阶复合函数差估计 / Оценка разности сложных функций третьего порядка / Third-order composite jet difference estimate. [`jetDifference`](../SingularPerturbation/Framework/OneDim/CompositeJetDifference.lean#L199).
+- 三阶复合函数差估计 / Оценка разности сложных функций третьего порядка / Third-order composite jet difference estimate. [`jetDifferenceCore`](../SingularPerturbation/Framework/OneDim/CompositeJetDifference.lean#L213), [`jetDifference`](../SingularPerturbation/Framework/OneDim/CompositeJetDifference.lean#L263).
+- 二维周期条带一般级数与对流非对称边界层 / Общие ряды Фурье и несимметричные пограничные слои на полосе / 2D strip Fourier series and asymmetric advective layers. [`StripSeries.solve`](../SingularPerturbation/Framework/TwoDim/StripFourierSeries.lean#L503) (`Raw`/`Recovers` hypotheses) and [`StripAsymptotics.allPositive`](../SingularPerturbation/Framework/TwoDim/StripCompositeAsymptotics.lean#L429) (benchmark `(f, g, 0)`), alongside transferable tools [`strip_elliptic_dirichlet_error_bound`](../SingularPerturbation/Framework/TwoDim/StripCompositeAsymptotics.lean#L56), [`poly_allPositive`](../SingularPerturbation/Framework/TwoDim/StripPolyAsymptotics.lean#L397) (`p > 3`), [`strip_advective_dirichlet_error_bound`](../SingularPerturbation/Framework/TwoDim/AdvectiveStripSeries.lean#L66), [`balanced_allPositive`](../SingularPerturbation/Framework/TwoDim/AsymmetricStripLayers.lean#L446), and [`strong_allPositive`](../SingularPerturbation/Framework/TwoDim/AsymmetricStripLayers.lean#L993) · [Advective strip examples](../examples/AdvectiveStripAsymptotics.lean).
 
 ## 一维框架 / Одномерные задачи / One-dimensional problems
 
@@ -42,6 +43,9 @@
 | [`TwoDim.ExistenceContract`](../SingularPerturbation/Framework/TwoDim/ExistenceContract.lean) | 条带分离模态、非零非齐次构造及条件存在 | Разделяющиеся моды в полосе, ненулевые неоднородные решения и условное существование | Separable strip modes, nonzero inhomogeneous constructions and conditional existence |
 | [`TwoDim.StripFourierSeries`](../SingularPerturbation/Framework/TwoDim/StripFourierSeries.lean) | 二维 2π-周期条带无穷余弦与正弦模态级数存在唯一性 | Бесконечные ряды Фурье (косинусы и синусы) на 2π-периодической полосе | Infinite cosine/sine Fourier series existence and uniqueness on a 2π-periodic strip |
 | [`TwoDim.StripCompositeAsymptotics`](../SingularPerturbation/Framework/TwoDim/StripCompositeAsymptotics.lean) | 周期条带 Dirichlet 扰动误差与全正参数显式 O(ε²) 复合渐近 | Оценки возмущений и равномерная аппроксимация O(ε²) на периодической полосе | Periodic strip Dirichlet perturbation error and uniform O(ε²) composite asymptotics |
+| [`TwoDim.StripPolyAsymptotics`](../SingularPerturbation/Framework/TwoDim/StripPolyAsymptotics.lean) | 多项式衰减（p > 3）二维条带一般复合渐近与 O(ε²) 误差 | Полиномиальное убывание (p > 3) и равномерная оценка O(ε²) на полосе | Polynomial Fourier decay (p > 3) and general O(ε²) composite asymptotics on a periodic strip |
+| [`TwoDim.AdvectiveStripSeries`](../SingularPerturbation/Framework/TwoDim/AdvectiveStripSeries.lean) | 含对流二维周期带比较估计与多项式衰减模态级数求解器 | Оценки сравнения и ряды Фурье с адвекцией на 2π-периодической полосе | Advective periodic-strip comparison bounds and polynomial-decay Fourier modal solver |
+| [`TwoDim.AsymmetricStripLayers`](../SingularPerturbation/Framework/TwoDim/AsymmetricStripLayers.lean) | 含对流二维周期带平衡双侧非对称层、强对流单侧流出层与积分因子外解 | Несимметричные слои при сбалансированной и сильной адвекции и внешнее решение с интегрирующим множителем | Asymmetric boundary layers for balanced and strong advection with integrating-factor outer transport |
 
 ## 谱稳定、控制与能量 / Спектральная устойчивость, управление и энергия / Spectral stability, control and energy
 
@@ -82,7 +86,7 @@
 ## 使用与验证 / Применение и проверка / Use and verification
 
 - [路由指南 / Руководство по маршрутам / Routing guide](Framework.md)
-- [可编译示例 / Компилируемые примеры / Compilable examples](../examples/FrameworkRouting.lean)
+- [可编译示例 / Компилируемые примеры / Compilable examples](../examples/FrameworkRouting.lean) · [对流条带示例 / Примеры с адвекцией / Advective strip examples](../examples/AdvectiveStripAsymptotics.lean)
 - [模块元数据 / Метаданные модулей / Module metadata](Modules.tsv)
 - [声明索引 / Указатель объявлений / Declaration index](../DECLARATIONS.tsv)
 - [公理审计 / Проверка аксиом / Axiom audit](../checks/FrameworkAxioms.lean)

@@ -40,3 +40,6 @@ import SingularPerturbation.Framework.OneDim.GeneralTransmission
 import SingularPerturbation.Framework.OneDim.CompositeJetDifference
 import SingularPerturbation.Framework.TwoDim.StripFourierSeries
 import SingularPerturbation.Framework.TwoDim.StripCompositeAsymptotics
+import SingularPerturbation.Framework.TwoDim.StripPolyAsymptotics
+import SingularPerturbation.Framework.TwoDim.AdvectiveStripSeries
+import SingularPerturbation.Framework.TwoDim.AsymmetricStripLayers

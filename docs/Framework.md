@@ -42,13 +42,16 @@
 | [`OneDim.PiecewiseComparison`](../SingularPerturbation/Framework/OneDim/PiecewiseComparison.lean) | 双区域有限分段弱通量比较原理 / Two-region finite-partition weak flux comparison | 55 |
 | [`OneDim.PiecewiseOuterSegments`](../SingularPerturbation/Framework/OneDim/PiecewiseOuterSegments.lean) | 分段 C¹ 源积分因子外解的闭侧正则性与一致曲率界 / Closed-side regularity and uniform curvature bounds for integrating-factor outer solutions over piecewise C¹ sources | 17 |
 | [`OneDim.GeneralTransmission`](../SingularPerturbation/Framework/OneDim/GeneralTransmission.lean) | 变漂移非单位固定权分段 C¹ 源双区域传输存在唯一与一致 O(ε) 误差 / Existence, uniqueness and uniform O(ε) error for variable-drift, fixed-weight, piecewise-C¹-source transmission problems | 82 |
-| [`OneDim.CompositeJetDifference`](../SingularPerturbation/Framework/OneDim/CompositeJetDifference.lean) | 三阶复合函数差的多项式增长与指数衰减一致估计 / Uniform third-order composite jet difference estimate preserving exponential decay | 11 |
+| [`OneDim.CompositeJetDifference`](../SingularPerturbation/Framework/OneDim/CompositeJetDifference.lean) | 三阶复合函数差的多项式增长与指数衰减一致估计 / Uniform third-order composite jet difference estimate preserving exponential decay | 13 |
 | [`TwoDim.Core`](../SingularPerturbation/Framework/TwoDim/Core.lean) | 条带、圆环、闭曲线及二维边界数据 / Strips, annuli, closed curves and 2D boundary data | 411 |
 | [`TwoDim.Comparison`](../SingularPerturbation/Framework/TwoDim/Comparison.lean) | 椭圆和抛物比较、传输比较及指数收缩 / Elliptic and parabolic comparison, transmission comparison and exponential contraction | 93 |
 | [`TwoDim.Coordinates`](../SingularPerturbation/Framework/TwoDim/Coordinates.lean) | 极坐标与管状坐标的拉回和几何系数 / Polar and tubular pullbacks and geometric coefficients | 58 |
 | [`TwoDim.ExistenceContract`](../SingularPerturbation/Framework/TwoDim/ExistenceContract.lean) | 条带分离模态、非零非齐次构造及条件存在 / Separable strip modes, nonzero inhomogeneous constructions and conditional existence | 220 |
 | [`TwoDim.StripFourierSeries`](../SingularPerturbation/Framework/TwoDim/StripFourierSeries.lean) | 二维 2π-周期条带无穷余弦与正弦模态级数存在唯一性 / Infinite cosine/sine Fourier modal existence and uniqueness on a 2π-periodic strip | 93 |
 | [`TwoDim.StripCompositeAsymptotics`](../SingularPerturbation/Framework/TwoDim/StripCompositeAsymptotics.lean) | 周期条带 Dirichlet 扰动比较与全正参数显式 O(ε²) 复合渐近误差 / Periodic strip Dirichlet perturbation error and all-positive-parameter explicit O(ε²) composite error | 77 |
+| [`TwoDim.StripPolyAsymptotics`](../SingularPerturbation/Framework/TwoDim/StripPolyAsymptotics.lean) | 多项式衰减（p > 3）二维周期条带一般复合渐近 O(ε²) 误差 / Polynomial Fourier decay (p > 3) and general uniform O(ε²) composite asymptotics | 109 |
+| [`TwoDim.AdvectiveStripSeries`](../SingularPerturbation/Framework/TwoDim/AdvectiveStripSeries.lean) | 含对流二维周期带比较原理与多项式衰减模态级数存在唯一性 / Advective strip comparison and polynomial-decay modal Fourier existence and uniqueness | 88 |
+| [`TwoDim.AsymmetricStripLayers`](../SingularPerturbation/Framework/TwoDim/AsymmetricStripLayers.lean) | 含对流二维周期带平衡双侧非对称层、强对流单侧流出层与积分因子外解 / Asymmetric boundary layers for balanced and strong advection with integrating-factor outer transport | 293 |
 | [`SpectralControl.Core`](../SingularPerturbation/Framework/SpectralControl/Core.lean) | 固定参数和一致衰减的定义、边界控制角色 / Definitions of fixed-parameter and uniform decay and boundary-control roles | 133 |
 | [`SpectralControl.SpectralStability`](../SingularPerturbation/Framework/SpectralControl/SpectralStability.lean) | 负特征模谱逃逸、障碍衰减与抽象谱条件 / Negative-eigenmode escape, barrier decay and abstract spectral conditions | 182 |
 | [`SpectralControl.BoundaryControl`](../SingularPerturbation/Framework/SpectralControl/BoundaryControl.lean) | 给定界面值反演、扰动误差与条件跟踪 / Inverse control for a prescribed interface value, error bounds and conditional tracking | 7 |
@@ -66,9 +69,11 @@
 | [`CoupledRoots.MultipleRootsExchange`](../SingularPerturbation/Framework/CoupledRoots/MultipleRootsExchange.lean) | 重根幂律层、相交根正则化及 Cauchy 选枝 / Multiple-root power layers, crossing regularization and Cauchy branch selection | 89 |
 | [`Router.M8bExtension`](../SingularPerturbation/Framework/Router/M8bExtension.lean) | 耦合系统、重根和相交根的证书路由与兼容入口 / Certificate routing for coupled systems and root problems with compatible entry points | 318 |
 
-入口文件 [`SingularPerturbation.Framework`](../SingularPerturbation/Framework.lean) 仅聚合上述 36 个模块，不定义任何常量。The listed counts are the number of unique public qualified names owned by each module; generated public declarations are included.
+入口文件 [`SingularPerturbation.Framework`](../SingularPerturbation/Framework.lean) 仅聚合上述 39 个模块，不定义任何常量。The listed counts are the number of unique public qualified names owned by each module; generated public declarations are included.
 
 ## 示例能确认什么 / What the examples establish
+
+- **多项式衰减与对流条带：** [条带示例](../examples/AdvectiveStripAsymptotics.lean)核对原基准与第二组数据的一般 `O(ε²)` 回归、非几何 `p=4` 算例、`p=3` 阈值否证，以及平衡对流双侧非对称层（`O(ε²)` / `O(ε)`）与强对流单侧流出层（`O(ε)`，含 `transportOuter` 自动构造）和相应内点/中点/负漂移反证。Note that `StripSeries.solve` requires `Raw`/`Recovers` series hypotheses and `StripAsymptotics.allPositive` builds explicit `V`/`C(c)` for the benchmark `(f, g, 0)`; the general transferable tools are `strip_elliptic_dirichlet_error_bound`, `StripPolyAsymptotics`, `AdvectiveStripSeries`, and `AsymmetricStripLayers`.
 
 - **单折点障碍：** [路由示例](../examples/FrameworkRouting.lean)构造 `M8bRequest.scalarCornerBarrierExists` 请求并核对经典解存在证书。
 
@@ -91,5 +96,6 @@ python3 -B tools/find.py --exact M7Full.routeFramework
 python3 -B tools/find.py --module CoupledRoots.CoupledSystems
 python3 -B tools/find.py '拟线性' 'Robin'
 lake --offline env lean -DwarningAsError=true examples/FrameworkRouting.lean
+lake --offline env lean -DwarningAsError=true -DautoImplicit=false examples/AdvectiveStripAsymptotics.lean
 lake --offline env lean -DwarningAsError=true checks/FrameworkAxioms.lean
 ```

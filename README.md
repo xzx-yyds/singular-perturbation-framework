@@ -23,8 +23,10 @@
 | 有漂移半线性，连续上下解各容许一个内点折角，折点可不同 | [`M7a1D.elliptic_1d_drift_single_corner_barrier_exists`](SingularPerturbation/Framework/OneDim/DriftCornerDirichlet.lean#L97) |
 | 对流主导固定界面，两侧体扩散系数同为 `ε > 0`，`κL, κR > 0` 为独立界面通量权重；两闭侧复合内层误差由同一个 `C ε` 对全体 `ε > 0` 控制 | [`M7a1D.Asymptotics.two_region_interior_layer_asymptotic_error`](SingularPerturbation/Framework/OneDim/BoundaryLayerTools.lean#L410) · [`Ioc 0 ε₀` 区间特化](SingularPerturbation/Framework/OneDim/BoundaryLayerTools.lean#L741) · [折角与内层回归 / Corner and layer checks](examples/DriftCornerAsymptotics.lean) |
 | 对流主导固定界面一般变漂移、非单位固定权、分段 `C¹` 源与任意严格有限网格，单入口同时给出存在性、闭侧唯一性与一致 `O(ε)` 复合内层误差 | [`M7a1D.Asymptotics.general_two_region_transmission_uniform_error`](SingularPerturbation/Framework/OneDim/GeneralTransmission.lean#L666) · [分段外解 / Piecewise outer](SingularPerturbation/Framework/OneDim/PiecewiseOuterSegments.lean#L111) · [分段弱比较 / Piecewise comparison](SingularPerturbation/Framework/OneDim/PiecewiseComparison.lean#L201) |
-| 三阶复合函数差保持指数衰减与多项式增长的一致常数估计 | [`M7a1D.CompositeJet.jetDifference`](SingularPerturbation/Framework/OneDim/CompositeJetDifference.lean#L199) |
-| 二维 `2π`-周期条带 `−ε² Δu + c u = F(x, y)` 无穷余弦/正弦级数古典解存在唯一性，及全正参数 `(ε, c > 0)` 显式复合渐近一致 `O(ε²)` 误差 | [`M6a2D.StripSeries.solve`](SingularPerturbation/Framework/TwoDim/StripFourierSeries.lean#L503) · [`M6a2D.StripAsymptotics.allPositive`](SingularPerturbation/Framework/TwoDim/StripCompositeAsymptotics.lean#L429) |
+| 三阶复合函数差保持指数衰减与多项式增长的一致常数估计 | [`M7a1D.CompositeJet.jetDifferenceCore`](SingularPerturbation/Framework/OneDim/CompositeJetDifference.lean#L213) · [`jetDifference`](SingularPerturbation/Framework/OneDim/CompositeJetDifference.lean#L263) |
+| 二维 `2π`-周期条带 `−ε² Δu + c u = F(x, y)` 级数求解与基准误差：`StripSeries.solve` 需 `Raw`/`Recovers` 级数假设；`StripAsymptotics.allPositive` 的显式 `V`/`C(c)` 针对指定基准 `(f, g, 0)`；一般可迁移工具为 `strip_elliptic_dirichlet_error_bound` 及下方通用模块 | [`M6a2D.StripSeries.solve`](SingularPerturbation/Framework/TwoDim/StripFourierSeries.lean#L503) · [`M6a2D.StripAsymptotics.strip_elliptic_dirichlet_error_bound`](SingularPerturbation/Framework/TwoDim/StripCompositeAsymptotics.lean#L56) · [`M6a2D.StripAsymptotics.allPositive`](SingularPerturbation/Framework/TwoDim/StripCompositeAsymptotics.lean#L429) |
+| 二维周期条带多项式衰减（`p > 3`）一般复合渐近一致 `O(ε²)` 误差 | [`M6a2D.StripPoly.poly_allPositive`](SingularPerturbation/Framework/TwoDim/StripPolyAsymptotics.lean#L397) · [`general_allPositive`](SingularPerturbation/Framework/TwoDim/StripPolyAsymptotics.lean#L379) · [多项式与对流条带示例](examples/AdvectiveStripAsymptotics.lean) |
+| 含对流二维周期带非对称双侧边界层（平衡对流 `−ε² Δu + ε a uₓ + c u = f`）与强对流单侧流出层（`−ε Δu + a uₓ + c u = f`）存在唯一与一致误差 | [`M6a2D.AdvectiveStrip.balanced_allPositive`](SingularPerturbation/Framework/TwoDim/AsymmetricStripLayers.lean#L446) · [`balanced_quadratic_allPositive`](SingularPerturbation/Framework/TwoDim/AsymmetricStripLayers.lean#L494) · [`strong_allPositive`](SingularPerturbation/Framework/TwoDim/AsymmetricStripLayers.lean#L993) · [`transport_strong_allPositive`](SingularPerturbation/Framework/TwoDim/AsymmetricStripLayers.lean#L1519) · [`strip_advective_dirichlet_error_bound`](SingularPerturbation/Framework/TwoDim/AdvectiveStripSeries.lean#L66) |
 
 ## 六大分组 / Module families
 
@@ -33,7 +35,7 @@
 | 专题 / Topic | 模块 / Modules |
 |---|---|
 | 一维比较与存在 / 1D comparison and existence | `OneDim.{Core,ParabolicEngine,ParabolicExistence,CriticalNeumannEngine,DriftDirichlet,DriftTransmission,TransmissionWeakComparison,DriftCornerDirichlet,BoundaryLayerTools,PartitionWall,PiecewiseComparison,PiecewiseOuterSegments,GeneralTransmission,CompositeJetDifference}` |
-| 二维几何与存在 / 2D geometry and existence | `TwoDim.{Core,Comparison,Coordinates,ExistenceContract,StripFourierSeries,StripCompositeAsymptotics}` |
+| 二维几何与存在 / 2D geometry and existence | `TwoDim.{Core,Comparison,Coordinates,ExistenceContract,StripFourierSeries,StripCompositeAsymptotics,StripPolyAsymptotics,AdvectiveStripSeries,AsymmetricStripLayers}` |
 | 谱稳定、边界控制与能量 / Spectral stability, control and energy | `SpectralControl.{Core,SpectralStability,BoundaryControl,GradientEnergyL1}` |
 | 通用条件判定与路由 / Unified requests and routing | `Router.{Catalog,Router1D,Router2D}` |
 | 正定 Robin、拟线性与移动界面 / Positive Robin, quasilinear and moving-interface problems | `Quasilinear.{Core,Interface,RobinPeriodicExistence}`, `Router.M8aExtension` |
@@ -86,6 +88,7 @@ lake --offline build
 lake --offline env lean -DwarningAsError=true examples/FrameworkRouting.lean
 lake --offline env lean -DwarningAsError=true examples/DriftTransmission.lean
 lake --offline env lean -DwarningAsError=true examples/DriftCornerAsymptotics.lean
+lake --offline env lean -DwarningAsError=true -DautoImplicit=false examples/AdvectiveStripAsymptotics.lean
 lake --offline env lean -DwarningAsError=true checks/FrameworkAxioms.lean
 lake --offline env leanchecker --verbose SingularPerturbation.Framework
 ```
@@ -94,7 +97,7 @@ lake --offline env leanchecker --verbose SingularPerturbation.Framework
 
 ## 验证范围 / Verification scope
 
-独立内核重放覆盖 **36 个生产模块与一个聚合入口**。聚合公理审计读取 **7,624 条序列化常量记录**，对应 **7,604 个不同的常量限定名**，其余 **20 条**与规范常量完全一致。公开索引纳入 **4,394 个**限定名。传递公理只用 `propext`、`Classical.choice`、`Quot.sound`。审计逐对锁定基线继承的 18 条同模块公开类型对私有名引用，不允许新增。拟线性、耦合根及其路由扩展、十个新增一维模块、两个新增二维级数与渐近模块以及聚合入口（严格范围共 22 个模块）的公开类型无私有名引用。[审计源码](checks/FrameworkAxioms.lean) · [发布元数据](RELEASE.json)
+独立内核重放覆盖 **39 个生产模块与一个聚合入口**。聚合公理审计读取 **8,248 条序列化常量记录**，对应 **8,228 个不同的常量限定名**，其余 **20 条**与规范常量完全一致。公开索引纳入 **4,886 个**限定名。传递公理只用 `propext`、`Classical.choice`、`Quot.sound`。审计逐对锁定基线继承的 18 条同模块公开类型对私有名引用，不允许新增。拟线性、耦合根及其路由扩展、十个新增一维模块、五个二维级数与渐近模块（`StripFourierSeries`、`StripCompositeAsymptotics`、`StripPolyAsymptotics`、`AdvectiveStripSeries`、`AsymmetricStripLayers`）以及聚合入口（严格范围共 25 个模块）的公开类型无私有名引用。[审计源码](checks/FrameworkAxioms.lean) · [发布元数据](RELEASE.json)
 
 - 二维坐标变换、比较与条带构造不构成一般二维弯曲界面 PDE 的存在证明。
 - 移动界面对比与跟踪使用给定界面或附加条件，不从 PDE 自动确定自由前沿；标量匹配反演不解决一般非线性逆问题。

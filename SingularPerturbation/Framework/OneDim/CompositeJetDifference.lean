@@ -137,8 +137,9 @@ lemma coeff {F : E → ℝ} {M d : ℝ} {x y : E} (hM : 0 ≤ M) (hxy : ‖y - x
       exact hb u hu _ (by omega) (by omega))⟩
 
 set_option maxHeartbeats 1500000 in
-lemma point {F : E → ℝ} {r L d M : ℝ} {z₀ z₁ : ℝ → E} {R : ℝ}
-    (hL : 0 ≤ L) (_hd : 0 ≤ d) (hM : 0 ≤ M) (hR : 1 ≤ R)
+/-- Core pointwise third-order composite jet difference estimate without unused `0 ≤ d`. -/
+lemma pointCore {F : E → ℝ} {r L d M : ℝ} {z₀ z₁ : ℝ → E} {R : ℝ}
+    (hL : 0 ≤ L) (hM : 0 ≤ M) (hR : 1 ≤ R)
     (hz₀ : ContDiffAt ℝ 3 z₀ r) (hz₁ : ContDiffAt ℝ 3 z₁ r)
     (hsize : ∀ j : ℕ, 1 ≤ j → j ≤ 3 →
       ‖iteratedDeriv j z₀ r‖ ≤ L * R^j ∧ ‖iteratedDeriv j z₁ r‖ ≤ L * R^j)
@@ -148,6 +149,7 @@ lemma point {F : E → ℝ} {r L d M : ℝ} {z₀ z₁ : ℝ → E} {R : ℝ}
       ‖iteratedFDeriv ℝ m F u‖ ≤ M) (j : ℕ) (hj : j ≤ 3) :
     ‖iteratedDeriv j ((F ∘ z₁) - (F ∘ z₀)) r‖ ≤
       M * d * R^j * (1 + 7*L + 6*L^2 + L^3) := by
+  have hd : 0 ≤ d := (norm_nonneg _).trans (hdiff 0 (by decide))
   have h₀ := hf _ (left_mem_segment ℝ _ _)
   have h₁ := hf _ (right_mem_segment ℝ _ _)
   have hj' : (j : WithTop ℕ∞) ≤ 3 := by exact_mod_cast hj
@@ -193,9 +195,71 @@ lemma point {F : E → ℝ} {r L d M : ℝ} {z₀ z₁ : ℝ → E} {R : ℝ}
   · simp only [iteratedDeriv_succ, iteratedDeriv_zero, third hz₀ h₀, third hz₁ h₁]
     exact (sumDiff (sumDiff (sumDiff vvv.2 av.2) va.2) (sumDiff va.2 c.2)).trans (by ring_nf; exact le_rfl)
 
+lemma point {F : E → ℝ} {r L d M : ℝ} {z₀ z₁ : ℝ → E} {R : ℝ}
+    (hL : 0 ≤ L) (_hd : 0 ≤ d) (hM : 0 ≤ M) (hR : 1 ≤ R)
+    (hz₀ : ContDiffAt ℝ 3 z₀ r) (hz₁ : ContDiffAt ℝ 3 z₁ r)
+    (hsize : ∀ j : ℕ, 1 ≤ j → j ≤ 3 →
+      ‖iteratedDeriv j z₀ r‖ ≤ L * R^j ∧ ‖iteratedDeriv j z₁ r‖ ≤ L * R^j)
+    (hdiff : ∀ j : ℕ, j ≤ 3 → ‖iteratedDeriv j z₁ r - iteratedDeriv j z₀ r‖ ≤ d)
+    (hf : ∀ u ∈ segment ℝ (z₀ r) (z₁ r), ContDiffAt ℝ 4 F u)
+    (hb : ∀ u ∈ segment ℝ (z₀ r) (z₁ r), ∀ m : ℕ, 1 ≤ m → m ≤ 4 →
+      ‖iteratedFDeriv ℝ m F u‖ ≤ M) (j : ℕ) (hj : j ≤ 3) :
+    ‖iteratedDeriv j ((F ∘ z₁) - (F ∘ z₀)) r‖ ≤
+      M * d * R^j * (1 + 7*L + 6*L^2 + L^3) :=
+  pointCore hL hM hR hz₀ hz₁ hsize hdiff hf hb j hj
+
+/-- Core uniform third-order composite jet difference bound without unused `0 < c`,
+`e ≤ 1`, or coordinate-restriction hypotheses. -/
+theorem jetDifferenceCore (L B M : ℝ) (hL : 0 ≤ L) (hB : 0 ≤ B) (hM : 0 ≤ M) :
+    ∃ K : ℝ, K = M * B * (1 + 7*L + 6*L^2 + L^3) ∧ 0 ≤ K ∧
+    ∀ (c ξ e : ℝ), 0 < e →
+    ∀ (z₀ z₁ : ℝ → Fin 4 → ℝ) (F : (Fin 4 → ℝ) → ℝ),
+    let I := Icc 0 e
+    let R := 1 + |ξ|
+    let W := Real.exp (-c * |ξ|)
+    (∀ r ∈ I, ContDiffAt ℝ 3 z₀ r ∧ ContDiffAt ℝ 3 z₁ r) →
+    (∀ r ∈ I, ∀ j : ℕ, 1 ≤ j → j ≤ 3 →
+      ‖iteratedDeriv j z₀ r‖ ≤ L * R^j ∧ ‖iteratedDeriv j z₁ r‖ ≤ L * R^j) →
+    (∀ r ∈ I, ∀ j : ℕ, j ≤ 3 → ‖iteratedDeriv j z₁ r - iteratedDeriv j z₀ r‖ ≤ B * W) →
+    (∀ r ∈ I, ∀ θ ∈ Icc (0 : ℝ) 1,
+      let x := z₀ r + θ • (z₁ r - z₀ r)
+      ContDiffAt ℝ 4 F x ∧ ∀ m : ℕ, 1 ≤ m → m ≤ 4 → ‖iteratedFDeriv ℝ m F x‖ ≤ M) →
+    let G := fun r => F (z₁ r) - F (z₀ r)
+    ContDiffOn ℝ 3 G I ∧ (∀ r ∈ I, ContDiffAt ℝ 3 G r) ∧
+    ∀ r ∈ I, ∀ j : ℕ, j ≤ 3 →
+      iteratedDerivWithin j z₀ I r = iteratedDeriv j z₀ r ∧
+      iteratedDerivWithin j z₁ I r = iteratedDeriv j z₁ r ∧
+      iteratedDerivWithin j G I r = iteratedDeriv j G r ∧
+      |iteratedDerivWithin j G I r| ≤ K * R^j * W := by
+  refine ⟨_, rfl, by positivity, ?_⟩
+  intro c ξ e he z₀ z₁ F I R W hz hs hd hf G
+  have seg : ∀ r ∈ I, ∀ x ∈ segment ℝ (z₀ r) (z₁ r),
+      ContDiffAt ℝ 4 F x ∧ ∀ m : ℕ, 1 ≤ m → m ≤ 4 → ‖iteratedFDeriv ℝ m F x‖ ≤ M := by
+    intro r hr x hx
+    rw [segment_eq_image'] at hx
+    obtain ⟨θ, hθ, rfl⟩ := hx
+    exact hf r hr θ hθ
+  have smooth : ∀ r ∈ I, ContDiffAt ℝ 3 G r := by
+    intro r hr
+    have f₀ := (seg r hr _ (left_mem_segment ℝ _ _)).1.of_le (m := 3) (by decide)
+    have f₁ := (seg r hr _ (right_mem_segment ℝ _ _)).1.of_le (m := 3) (by decide)
+    exact (f₁.comp r (hz r hr).2).sub (f₀.comp r (hz r hr).1)
+  refine ⟨fun r hr => (smooth r hr).contDiffWithinAt, smooth, ?_⟩
+  intro r hr j hj
+  have hj' : (j : WithTop ℕ∞) ≤ 3 := by exact_mod_cast hj
+  have hu : UniqueDiffOn ℝ I := uniqueDiffOn_Icc he
+  have hg := iteratedDerivWithin_eq_iteratedDeriv hu ((smooth r hr).of_le hj') hr
+  refine ⟨iteratedDerivWithin_eq_iteratedDeriv hu ((hz r hr).1.of_le hj') hr,
+    iteratedDerivWithin_eq_iteratedDeriv hu ((hz r hr).2.of_le hj') hr, hg, ?_⟩
+  rw [hg, ← Real.norm_eq_abs]
+  have hR : 1 ≤ R := le_add_of_nonneg_right (abs_nonneg _)
+  exact (pointCore (F := F) hL hM hR (hz r hr).1 (hz r hr).2 (hs r hr)
+    (hd r hr) (fun u hu => (seg r hr u hu).1) (fun u hu => (seg r hr u hu).2) j hj).trans
+    (le_of_eq (by ring))
+
 /-- Uniform third-order composite jet difference bound with exponential decay preservation.
 The coordinate restriction, `c > 0`, and `e ≤ 1` are retained in the interface signature;
-the estimate only uses the jet bounds, `R ≥ 1`, and `W ≥ 0`. -/
+the estimate only uses `jetDifferenceCore`. -/
 theorem jetDifference (L B M : ℝ) (hL : 0 ≤ L) (hB : 0 ≤ B) (hM : 0 ≤ M) :
     ∃ K : ℝ, K = M * B * (1 + 7*L + 6*L^2 + L^3) ∧ 0 ≤ K ∧
     ∀ (c ξ e : ℝ), 0 < c → 0 < e → e ≤ 1 →
@@ -218,32 +282,9 @@ theorem jetDifference (L B M : ℝ) (hL : 0 ≤ L) (hB : 0 ≤ B) (hM : 0 ≤ M)
       iteratedDerivWithin j z₁ I r = iteratedDeriv j z₁ r ∧
       iteratedDerivWithin j G I r = iteratedDeriv j G r ∧
       |iteratedDerivWithin j G I r| ≤ K * R^j * W := by
-  refine ⟨_, rfl, by positivity, ?_⟩
-  intro c ξ e _hc he _he' z₀ z₁ F I R W hz hs hd _hcoord hf G
-  have seg : ∀ r ∈ I, ∀ x ∈ segment ℝ (z₀ r) (z₁ r),
-      ContDiffAt ℝ 4 F x ∧ ∀ m : ℕ, 1 ≤ m → m ≤ 4 → ‖iteratedFDeriv ℝ m F x‖ ≤ M := by
-    intro r hr x hx
-    rw [segment_eq_image'] at hx
-    obtain ⟨θ, hθ, rfl⟩ := hx
-    exact hf r hr θ hθ
-  have smooth : ∀ r ∈ I, ContDiffAt ℝ 3 G r := by
-    intro r hr
-    have f₀ := (seg r hr _ (left_mem_segment ℝ _ _)).1.of_le (m := 3) (by decide)
-    have f₁ := (seg r hr _ (right_mem_segment ℝ _ _)).1.of_le (m := 3) (by decide)
-    exact (f₁.comp r (hz r hr).2).sub (f₀.comp r (hz r hr).1)
-  refine ⟨fun r hr => (smooth r hr).contDiffWithinAt, smooth, ?_⟩
-  intro r hr j hj
-  have hj' : (j : WithTop ℕ∞) ≤ 3 := by exact_mod_cast hj
-  have hu : UniqueDiffOn ℝ I := uniqueDiffOn_Icc he
-  have hg := iteratedDerivWithin_eq_iteratedDeriv hu ((smooth r hr).of_le hj') hr
-  refine ⟨iteratedDerivWithin_eq_iteratedDeriv hu ((hz r hr).1.of_le hj') hr,
-    iteratedDerivWithin_eq_iteratedDeriv hu ((hz r hr).2.of_le hj') hr, hg, ?_⟩
-  rw [hg, ← Real.norm_eq_abs]
-  have hR : 1 ≤ R := le_add_of_nonneg_right (abs_nonneg _)
-  have hW : 0 ≤ W := (Real.exp_pos _).le
-  exact (point (F := F) hL (mul_nonneg hB hW) hM hR (hz r hr).1 (hz r hr).2 (hs r hr)
-    (hd r hr) (fun u hu => (seg r hr u hu).1) (fun u hu => (seg r hr u hu).2) j hj).trans
-    (le_of_eq (by ring))
+  obtain ⟨K, hK, hK0, H⟩ := jetDifferenceCore L B M hL hB hM
+  exact ⟨K, hK, hK0, fun c ξ e _hc he _he' z₀ z₁ F hz hs hd _hcoord hf =>
+    H c ξ e he z₀ z₁ F hz hs hd hf⟩
 
 end
 end M7a1D.CompositeJet

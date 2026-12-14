@@ -43,6 +43,10 @@ class SearchTests(unittest.TestCase):
             ("M7a1D.elliptic_1d_drift_transmission_exists_unique", "OneDim.DriftTransmission"),
             ("M7a1D.Transmission.comparison", "OneDim.TransmissionWeakComparison"),
             ("M7a1D.elliptic_1d_drift_single_corner_barrier_exists", "OneDim.DriftCornerDirichlet"),
+            ("M7a1D.CompositeJet.jetDifferenceCore", "OneDim.CompositeJetDifference"),
+            ("M6a2D.StripPoly.poly_allPositive", "TwoDim.StripPolyAsymptotics"),
+            ("M6a2D.AdvectiveStrip.balanced_allPositive", "TwoDim.AsymmetricStripLayers"),
+            ("M6a2D.AdvectiveStrip.strong_allPositive", "TwoDim.AsymmetricStripLayers"),
         ):
             with self.subTest(name=name):
                 row, = self.run_query("--exact", name)

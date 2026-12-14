@@ -2,14 +2,14 @@
 Copyright 熊祝萱 (Zhuxuan Xiong). All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: 熊祝萱 (Zhuxuan Xiong)
-Adapted in part from TransmissionWeakComparison.lean (maximum tests).
 -/
 
 import Mathlib
 import SingularPerturbation.Framework.OneDim.PartitionWall
 
 /-! Weak comparison with finitely many internal knots on each material.
-No differentiability of the slope at knots, nor continuity of second derivatives. -/
+No differentiability of the slope at knots, nor continuity of second derivatives.
+Adapted in part from `TransmissionWeakComparison.lean` (maximum tests). -/
 
 set_option autoImplicit false
 
