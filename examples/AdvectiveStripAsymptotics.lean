@@ -1163,7 +1163,7 @@ theorem sym_residual_at_x_zero {ε : ℝ} (he : 0 < ε) (x : ℝ) :
     lambdaL_zero_one, lambdaR_zero_one, layerEL, layerER]
   norm_num
   field_simp [he.ne']
-  ring
+  ring_nf
 
 /-- Exact residual of the symmetric-rate approximation in the actual `a=2`
 balanced operator, evaluated at `x=y=0`. -/

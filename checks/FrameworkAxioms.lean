@@ -53,7 +53,9 @@ private def production : Array Name := #[
   `SingularPerturbation.Framework.TwoDim.StripCompositeAsymptotics,
   `SingularPerturbation.Framework.TwoDim.StripPolyAsymptotics,
   `SingularPerturbation.Framework.TwoDim.AdvectiveStripSeries,
-  `SingularPerturbation.Framework.TwoDim.AsymmetricStripLayers]
+  `SingularPerturbation.Framework.TwoDim.AsymmetricStripLayers,
+  `SingularPerturbation.Framework.TwoDim.AnnulusFourierSeries,
+  `SingularPerturbation.Framework.TwoDim.AnnulusAsymmetricLayers]
 
 /-- Frozen baseline pairs (public declaration, same-module private type reference). -/
 private def baselinePrivateTypeRefs : Array (Name × Name) := #[

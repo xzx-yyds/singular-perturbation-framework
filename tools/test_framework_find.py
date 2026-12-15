@@ -47,6 +47,9 @@ class SearchTests(unittest.TestCase):
             ("M6a2D.StripPoly.poly_allPositive", "TwoDim.StripPolyAsymptotics"),
             ("M6a2D.AdvectiveStrip.balanced_allPositive", "TwoDim.AsymmetricStripLayers"),
             ("M6a2D.AdvectiveStrip.strong_allPositive", "TwoDim.AsymmetricStripLayers"),
+            ("M6a2D.AdvectiveAnnulus.annulus_polar_cartesian_bridge", "TwoDim.AnnulusFourierSeries"),
+            ("M6a2D.AdvectiveAnnulus.annulus_balanced_allPositive", "TwoDim.AnnulusAsymmetricLayers"),
+            ("M6a2D.AdvectiveAnnulus.annulus_strong_outflow_uniform_error", "TwoDim.AnnulusAsymmetricLayers"),
         ):
             with self.subTest(name=name):
                 row, = self.run_query("--exact", name)

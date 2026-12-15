@@ -43,3 +43,7 @@ import SingularPerturbation.Framework.TwoDim.StripCompositeAsymptotics
 import SingularPerturbation.Framework.TwoDim.StripPolyAsymptotics
 import SingularPerturbation.Framework.TwoDim.AdvectiveStripSeries
 import SingularPerturbation.Framework.TwoDim.AsymmetricStripLayers
+import SingularPerturbation.Framework.TwoDim.AnnulusFourierSeries
+import SingularPerturbation.Framework.TwoDim.AnnulusAsymmetricLayers
+
+set_option autoImplicit false

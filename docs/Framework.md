@@ -52,6 +52,8 @@
 | [`TwoDim.StripPolyAsymptotics`](../SingularPerturbation/Framework/TwoDim/StripPolyAsymptotics.lean) | 多项式衰减（p > 3）二维周期条带一般复合渐近 O(ε²) 误差 / Polynomial Fourier decay (p > 3) and general uniform O(ε²) composite asymptotics | 109 |
 | [`TwoDim.AdvectiveStripSeries`](../SingularPerturbation/Framework/TwoDim/AdvectiveStripSeries.lean) | 含对流二维周期带比较原理与多项式衰减模态级数存在唯一性 / Advective strip comparison and polynomial-decay modal Fourier existence and uniqueness | 88 |
 | [`TwoDim.AsymmetricStripLayers`](../SingularPerturbation/Framework/TwoDim/AsymmetricStripLayers.lean) | 含对流二维周期带平衡双侧非对称层、强对流单侧流出层与积分因子外解 / Asymmetric boundary layers for balanced and strong advection with integrating-factor outer transport | 293 |
+| [`TwoDim.AnnulusFourierSeries`](../SingularPerturbation/Framework/TwoDim/AnnulusFourierSeries.lean) | 含径向对流二维圆环极/直角坐标桥、比较原理与多项式衰减模态级数存在唯一性 / Polar annulus Cartesian residual bridge, comparison bounds and polynomial-decay Fourier modal existence and uniqueness | 152 |
+| [`TwoDim.AnnulusAsymmetricLayers`](../SingularPerturbation/Framework/TwoDim/AnnulusAsymmetricLayers.lean) | 含径向变漂移二维圆环平衡双侧非对称边界层与强对流单侧流出层一致误差 / Asymmetric boundary layers for balanced and strong radial advection on an annulus with uniform error bounds | 254 |
 | [`SpectralControl.Core`](../SingularPerturbation/Framework/SpectralControl/Core.lean) | 固定参数和一致衰减的定义、边界控制角色 / Definitions of fixed-parameter and uniform decay and boundary-control roles | 133 |
 | [`SpectralControl.SpectralStability`](../SingularPerturbation/Framework/SpectralControl/SpectralStability.lean) | 负特征模谱逃逸、障碍衰减与抽象谱条件 / Negative-eigenmode escape, barrier decay and abstract spectral conditions | 182 |
 | [`SpectralControl.BoundaryControl`](../SingularPerturbation/Framework/SpectralControl/BoundaryControl.lean) | 给定界面值反演、扰动误差与条件跟踪 / Inverse control for a prescribed interface value, error bounds and conditional tracking | 7 |
@@ -69,9 +71,11 @@
 | [`CoupledRoots.MultipleRootsExchange`](../SingularPerturbation/Framework/CoupledRoots/MultipleRootsExchange.lean) | 重根幂律层、相交根正则化及 Cauchy 选枝 / Multiple-root power layers, crossing regularization and Cauchy branch selection | 89 |
 | [`Router.M8bExtension`](../SingularPerturbation/Framework/Router/M8bExtension.lean) | 耦合系统、重根和相交根的证书路由与兼容入口 / Certificate routing for coupled systems and root problems with compatible entry points | 318 |
 
-入口文件 [`SingularPerturbation.Framework`](../SingularPerturbation/Framework.lean) 仅聚合上述 39 个模块，不定义任何常量。The listed counts are the number of unique public qualified names owned by each module; generated public declarations are included.
+入口文件 [`SingularPerturbation.Framework`](../SingularPerturbation/Framework.lean) 仅聚合上述 41 个模块，不定义任何常量。The listed counts are the number of unique public qualified names owned by each module; generated public declarations are included.
 
 ## 示例能确认什么 / What the examples establish
+
+- **二维圆环非对称边界层与极/直角坐标桥：** [圆环示例](../examples/AnnulusAsymptotics.lean)核对一般圆环 `[1, 2]` 上平衡径向变漂移双侧非对称层（`O(ε) / O(ε²)`，配 `p = 4` `PolyDecay`）、强正径向漂移外圆流出层（`O(ε)`）、极/直角坐标残量桥接例，以及五项反证（`polyCoeff` 非几何衰减、平面层曲率 `O(ε)` 障碍、错误对称衰减率 `O(1)` 残量、无对流近似在强对流真解上失效、`aᵣ = -2` 被 `AnnulusStrongData` 拒止但由同缩放极坐标级数求解）。Note that balanced/strong uniform error theorems require `C¹` radial drift `aᵣ`, `c > 0`, `PolyDecay` (`p > 3`) recovery, and (in the strong regime) `aᵣ ≥ a₀ > 0` plus a matching outer transport solution.
 
 - **多项式衰减与对流条带：** [条带示例](../examples/AdvectiveStripAsymptotics.lean)核对原基准与第二组数据的一般 `O(ε²)` 回归、非几何 `p=4` 算例、`p=3` 阈值否证，以及平衡对流双侧非对称层（`O(ε²)` / `O(ε)`）与强对流单侧流出层（`O(ε)`，含 `transportOuter` 自动构造）和相应内点/中点/负漂移反证。Note that `StripSeries.solve` requires `Raw`/`Recovers` series hypotheses and `StripAsymptotics.allPositive` builds explicit `V`/`C(c)` for the benchmark `(f, g, 0)`; the general transferable tools are `strip_elliptic_dirichlet_error_bound`, `StripPolyAsymptotics`, `AdvectiveStripSeries`, and `AsymmetricStripLayers`.
 
@@ -97,5 +101,6 @@ python3 -B tools/find.py --module CoupledRoots.CoupledSystems
 python3 -B tools/find.py '拟线性' 'Robin'
 lake --offline env lean -DwarningAsError=true examples/FrameworkRouting.lean
 lake --offline env lean -DwarningAsError=true -DautoImplicit=false examples/AdvectiveStripAsymptotics.lean
-lake --offline env lean -DwarningAsError=true checks/FrameworkAxioms.lean
+lake --offline env lean -DwarningAsError=true -DautoImplicit=false examples/AnnulusAsymptotics.lean
+lake --offline env lean -DwarningAsError=true -DautoImplicit=false checks/FrameworkAxioms.lean
 ```
