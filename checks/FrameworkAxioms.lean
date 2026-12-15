@@ -55,7 +55,10 @@ private def production : Array Name := #[
   `SingularPerturbation.Framework.TwoDim.AdvectiveStripSeries,
   `SingularPerturbation.Framework.TwoDim.AsymmetricStripLayers,
   `SingularPerturbation.Framework.TwoDim.AnnulusFourierSeries,
-  `SingularPerturbation.Framework.TwoDim.AnnulusAsymmetricLayers]
+  `SingularPerturbation.Framework.TwoDim.AnnulusAsymmetricLayers,
+  `SingularPerturbation.Framework.TwoDim.NonlinearComparison,
+  `SingularPerturbation.Framework.TwoDim.WeightedFourierAlgebra,
+  `SingularPerturbation.Framework.TwoDim.NonlinearAsymmetricLayers]
 
 /-- Frozen baseline pairs (public declaration, same-module private type reference). -/
 private def baselinePrivateTypeRefs : Array (Name × Name) := #[

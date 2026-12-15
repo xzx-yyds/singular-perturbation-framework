@@ -45,5 +45,8 @@ import SingularPerturbation.Framework.TwoDim.AdvectiveStripSeries
 import SingularPerturbation.Framework.TwoDim.AsymmetricStripLayers
 import SingularPerturbation.Framework.TwoDim.AnnulusFourierSeries
 import SingularPerturbation.Framework.TwoDim.AnnulusAsymmetricLayers
+import SingularPerturbation.Framework.TwoDim.NonlinearComparison
+import SingularPerturbation.Framework.TwoDim.WeightedFourierAlgebra
+import SingularPerturbation.Framework.TwoDim.NonlinearAsymmetricLayers
 
 set_option autoImplicit false

@@ -54,6 +54,9 @@
 | [`TwoDim.AsymmetricStripLayers`](../SingularPerturbation/Framework/TwoDim/AsymmetricStripLayers.lean) | 含对流二维周期带平衡双侧非对称层、强对流单侧流出层与积分因子外解 / Asymmetric boundary layers for balanced and strong advection with integrating-factor outer transport | 293 |
 | [`TwoDim.AnnulusFourierSeries`](../SingularPerturbation/Framework/TwoDim/AnnulusFourierSeries.lean) | 含径向对流二维圆环极/直角坐标桥、比较原理与多项式衰减模态级数存在唯一性 / Polar annulus Cartesian residual bridge, comparison bounds and polynomial-decay Fourier modal existence and uniqueness | 152 |
 | [`TwoDim.AnnulusAsymmetricLayers`](../SingularPerturbation/Framework/TwoDim/AnnulusAsymmetricLayers.lean) | 含径向变漂移二维圆环平衡双侧非对称边界层与强对流单侧流出层一致误差 / Asymmetric boundary layers for balanced and strong radial advection on an annulus with uniform error bounds | 254 |
+| [`TwoDim.NonlinearComparison`](../SingularPerturbation/Framework/TwoDim/NonlinearComparison.lean) | 二维周期条带半线性比较/唯一性/强单调误差界及仅用障碍梯度的拟线性上下夹逼 / Semilinear strip comparison, uniqueness, strong monotonicity error bounds, and barrier-gradient quasilinear sandwiching | 27 |
+| [`TwoDim.WeightedFourierAlgebra`](../SingularPerturbation/Framework/TwoDim/WeightedFourierAlgebra.lean) | 加权 `ℓ¹` Fourier Banach 代数 `Wq`、关于 `ν > 0` 一致的线性逆与半线性经典真解存在唯一性 / Weighted `ℓ¹` Fourier Banach algebra `Wq`, `ν`-uniform linear inverse, and classical semilinear strip existence and uniqueness | 245 |
+| [`TwoDim.NonlinearAsymmetricLayers`](../SingularPerturbation/Framework/TwoDim/NonlinearAsymmetricLayers.lean) | 二维非线性 RDA 平衡双侧非对称层、强对流单侧流出层真解一致误差及拟线性条件屏障定理 / Nonlinear asymmetric boundary layers (balanced `O(ε)/O(ε²)`, strong outflow `O(ε)`, and conditional quasilinear barrier error) | 295 |
 | [`SpectralControl.Core`](../SingularPerturbation/Framework/SpectralControl/Core.lean) | 固定参数和一致衰减的定义、边界控制角色 / Definitions of fixed-parameter and uniform decay and boundary-control roles | 133 |
 | [`SpectralControl.SpectralStability`](../SingularPerturbation/Framework/SpectralControl/SpectralStability.lean) | 负特征模谱逃逸、障碍衰减与抽象谱条件 / Negative-eigenmode escape, barrier decay and abstract spectral conditions | 182 |
 | [`SpectralControl.BoundaryControl`](../SingularPerturbation/Framework/SpectralControl/BoundaryControl.lean) | 给定界面值反演、扰动误差与条件跟踪 / Inverse control for a prescribed interface value, error bounds and conditional tracking | 7 |
@@ -71,9 +74,11 @@
 | [`CoupledRoots.MultipleRootsExchange`](../SingularPerturbation/Framework/CoupledRoots/MultipleRootsExchange.lean) | 重根幂律层、相交根正则化及 Cauchy 选枝 / Multiple-root power layers, crossing regularization and Cauchy branch selection | 89 |
 | [`Router.M8bExtension`](../SingularPerturbation/Framework/Router/M8bExtension.lean) | 耦合系统、重根和相交根的证书路由与兼容入口 / Certificate routing for coupled systems and root problems with compatible entry points | 318 |
 
-入口文件 [`SingularPerturbation.Framework`](../SingularPerturbation/Framework.lean) 仅聚合上述 41 个模块，不定义任何常量。The listed counts are the number of unique public qualified names owned by each module; generated public declarations are included.
+入口文件 [`SingularPerturbation.Framework`](../SingularPerturbation/Framework.lean) 仅聚合上述 44 个模块，不定义任何常量。The listed counts are the number of unique public qualified names owned by each module; generated public declarations are included.
 
 ## 示例能确认什么 / What the examples establish
+
+- **二维非线性 RDA 非对称边界层与拟线性屏障：** [非线性条带示例](../examples/NonlinearStripAsymptotics.lean)在单位周期带（`q = 2`）上对零自由外参的平衡非线性 Bernoulli 层（`λ = 1/2, 2`, `μ = 1/10`）、强对流单侧流出层（`c = 1`, `a = 3/2`, `N(z) = z³/2`）与拟线性流出屏障例进行闭合验证，并包含四项硬标准负测（线性化指数层产生 `O(1)` 残量障碍、错误外解 `-1` 在强对流同一真解上证伪 `O(ε)` 逼近、非单调反应给出两不同经典解并拒止单调前提、违反占优裕度拒止参数情形）。Note that Theorems I/II (`nonlinear_balanced_allPositive`, `nonlinear_balanced_smallEpsilon`, `nonlinear_strong_outflow_uniform_error`) prove unconditional 2D classical true-solution existence and uniqueness via `semilinear_strip_exists_unique_poly`, whereas Theorem III (`quasilinear_outflow_barrier_error`) is a conditional barrier error theorem for a given classical solution `NonlinearStripSolution` without imposing prior gradient bounds on the unknown solution.
 
 - **二维圆环非对称边界层与极/直角坐标桥：** [圆环示例](../examples/AnnulusAsymptotics.lean)核对一般圆环 `[1, 2]` 上平衡径向变漂移双侧非对称层（`O(ε) / O(ε²)`，配 `p = 4` `PolyDecay`）、强正径向漂移外圆流出层（`O(ε)`）、极/直角坐标残量桥接例，以及五项反证（`polyCoeff` 非几何衰减、平面层曲率 `O(ε)` 障碍、错误对称衰减率 `O(1)` 残量、无对流近似在强对流真解上失效、`aᵣ = -2` 被 `AnnulusStrongData` 拒止但由同缩放极坐标级数求解）。Note that balanced/strong uniform error theorems require `C¹` radial drift `aᵣ`, `c > 0`, `PolyDecay` (`p > 3`) recovery, and (in the strong regime) `aᵣ ≥ a₀ > 0` plus a matching outer transport solution.
 
@@ -102,5 +107,6 @@ python3 -B tools/find.py '拟线性' 'Robin'
 lake --offline env lean -DwarningAsError=true examples/FrameworkRouting.lean
 lake --offline env lean -DwarningAsError=true -DautoImplicit=false examples/AdvectiveStripAsymptotics.lean
 lake --offline env lean -DwarningAsError=true -DautoImplicit=false examples/AnnulusAsymptotics.lean
+lake --offline env lean -DwarningAsError=true -DautoImplicit=false examples/NonlinearStripAsymptotics.lean
 lake --offline env lean -DwarningAsError=true -DautoImplicit=false checks/FrameworkAxioms.lean
 ```

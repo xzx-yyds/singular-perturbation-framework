@@ -50,6 +50,10 @@ class SearchTests(unittest.TestCase):
             ("M6a2D.AdvectiveAnnulus.annulus_polar_cartesian_bridge", "TwoDim.AnnulusFourierSeries"),
             ("M6a2D.AdvectiveAnnulus.annulus_balanced_allPositive", "TwoDim.AnnulusAsymmetricLayers"),
             ("M6a2D.AdvectiveAnnulus.annulus_strong_outflow_uniform_error", "TwoDim.AnnulusAsymmetricLayers"),
+            ("M6a2D.Nonlinear2D.semilinear_strip_exists_unique_poly", "TwoDim.WeightedFourierAlgebra"),
+            ("M6a2D.Nonlinear2D.nonlinear_balanced_allPositive", "TwoDim.NonlinearAsymmetricLayers"),
+            ("M6a2D.Nonlinear2D.nonlinear_strong_outflow_uniform_error", "TwoDim.NonlinearAsymmetricLayers"),
+            ("M6a2D.Nonlinear2D.quasilinear_outflow_barrier_error", "TwoDim.NonlinearAsymmetricLayers"),
         ):
             with self.subTest(name=name):
                 row, = self.run_query("--exact", name)

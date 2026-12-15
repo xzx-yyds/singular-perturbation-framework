@@ -14,7 +14,7 @@ ROOT = Path(__file__).resolve().parents[1]
 PREFIX = "SingularPerturbation.Framework"
 GROUPS = {
     "OneDim": "Core ParabolicEngine ParabolicExistence CriticalNeumannEngine DriftDirichlet DriftTransmission TransmissionWeakComparison DriftCornerDirichlet BoundaryLayerTools PartitionWall PiecewiseComparison PiecewiseOuterSegments GeneralTransmission CompositeJetDifference",
-    "TwoDim": "Core Comparison Coordinates ExistenceContract StripFourierSeries StripCompositeAsymptotics StripPolyAsymptotics AdvectiveStripSeries AsymmetricStripLayers AnnulusFourierSeries AnnulusAsymmetricLayers",
+    "TwoDim": "Core Comparison Coordinates ExistenceContract StripFourierSeries StripCompositeAsymptotics StripPolyAsymptotics AdvectiveStripSeries AsymmetricStripLayers AnnulusFourierSeries AnnulusAsymmetricLayers NonlinearComparison WeightedFourierAlgebra NonlinearAsymmetricLayers",
     "SpectralControl": "Core SpectralStability BoundaryControl GradientEnergyL1",
     "Router": "Catalog Router1D Router2D M8aExtension M8bExtension",
     "Quasilinear": "Core Interface RobinPeriodicExistence",
@@ -25,7 +25,7 @@ LIBRARY = PRODUCTION | {PREFIX}
 LIBRARY_FILES = {m.replace(".", "/") + ".lean": m for m in LIBRARY}
 EXAMPLE = "examples/FrameworkRouting.lean"
 CHECK = "checks/FrameworkAxioms.lean"
-REGRESSIONS = {"examples/DriftTransmission.lean", "examples/DriftCornerAsymptotics.lean", "examples/AdvectiveStripAsymptotics.lean", "examples/AnnulusAsymptotics.lean"}
+REGRESSIONS = {"examples/DriftTransmission.lean", "examples/DriftCornerAsymptotics.lean", "examples/AdvectiveStripAsymptotics.lean", "examples/AnnulusAsymptotics.lean", "examples/NonlinearStripAsymptotics.lean"}
 TOPICS = {"one-dimensional", "two-dimensional", "spectral-control", "routing", "quasilinear", "coupled-roots"}
 AXIOMS = {"propext", "Classical.choice", "Quot.sound"}
 LAYER_MODULE = f"{PREFIX}.OneDim.BoundaryLayerTools"
