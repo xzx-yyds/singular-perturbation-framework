@@ -48,5 +48,7 @@ import SingularPerturbation.Framework.TwoDim.AnnulusAsymmetricLayers
 import SingularPerturbation.Framework.TwoDim.NonlinearComparison
 import SingularPerturbation.Framework.TwoDim.WeightedFourierAlgebra
 import SingularPerturbation.Framework.TwoDim.NonlinearAsymmetricLayers
+import SingularPerturbation.Framework.TwoDim.AnnulusNonlinearEngine
+import SingularPerturbation.Framework.TwoDim.AnnulusNonlinearLayers
 
 set_option autoImplicit false

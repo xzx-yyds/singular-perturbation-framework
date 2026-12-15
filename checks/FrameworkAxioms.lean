@@ -58,7 +58,9 @@ private def production : Array Name := #[
   `SingularPerturbation.Framework.TwoDim.AnnulusAsymmetricLayers,
   `SingularPerturbation.Framework.TwoDim.NonlinearComparison,
   `SingularPerturbation.Framework.TwoDim.WeightedFourierAlgebra,
-  `SingularPerturbation.Framework.TwoDim.NonlinearAsymmetricLayers]
+  `SingularPerturbation.Framework.TwoDim.NonlinearAsymmetricLayers,
+  `SingularPerturbation.Framework.TwoDim.AnnulusNonlinearEngine,
+  `SingularPerturbation.Framework.TwoDim.AnnulusNonlinearLayers]
 
 /-- Frozen baseline pairs (public declaration, same-module private type reference). -/
 private def baselinePrivateTypeRefs : Array (Name × Name) := #[
